@@ -1,0 +1,2557 @@
+{
+  "category": "Math",
+  "nodes": [
+    {
+      "id": "math.bandmask",
+      "title": "Band Mask",
+      "icon": "scale",
+      "glsl": "math/math.bandmask.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Center",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p0"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p1"
+        },
+        {
+          "name": "Softness",
+          "type": "FLOAT",
+          "def": 0.02,
+          "expr": "@p2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Center",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.biasgain",
+      "title": "Bias and Gain",
+      "icon": "lamda",
+      "glsl": "math/math.biasgain.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Bias",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.99,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Gain",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.99,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.blendmodes",
+      "title": "Blend Modes",
+      "icon": "gradient",
+      "glsl": "math/math.blendmodes.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Factor",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Factor",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Mode",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 13.0,
+          "options": [
+            "Mix",
+            "Add",
+            "Multiply",
+            "Subtract",
+            "Screen",
+            "Divide",
+            "Difference",
+            "Darken",
+            "Lighten",
+            "Overlay",
+            "Soft Light",
+            "Linear Light",
+            "Dodge",
+            "Burn"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.clamp",
+      "title": "Clamp",
+      "icon": "fade",
+      "glsl": "math/math.clamp.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Min",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Max",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height.contour",
+      "title": "Contour Relief",
+      "icon": "height",
+      "glsl": "math/height.contour.glsl",
+      "inputs": [
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Field",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wobble",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.509
+          ]
+        },
+        {
+          "name": "Shore Ledge",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Shore Width",
+          "kind": "FLOAT",
+          "min": 0.0005,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.017
+          ]
+        },
+        {
+          "name": "Field Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.455
+          ]
+        },
+        {
+          "name": "Field High",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.67
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Amplitude",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.16
+          ]
+        },
+        {
+          "name": "Curve",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.contrast",
+      "title": "Contrast",
+      "icon": "lamda",
+      "glsl": "math/math.contrast.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Contrast",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Pivot",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height.dome",
+      "title": "Dome Relief",
+      "icon": "height",
+      "glsl": "math/height.dome.glsl",
+      "inputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Hill",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Detail",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Region",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Peaks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Land From",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 15.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.509
+          ]
+        },
+        {
+          "name": "Dome Width",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.14
+          ]
+        },
+        {
+          "name": "Shelf",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.01
+          ]
+        },
+        {
+          "name": "Plateau",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Peak",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Step Mix",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Tier 0",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 1",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 2",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 3",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 4",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 5",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        },
+        {
+          "name": "Tier 6",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.008
+          ]
+        },
+        {
+          "name": "Tier 7",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.004
+          ]
+        },
+        {
+          "name": "Tier 8",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 9",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.01
+          ]
+        },
+        {
+          "name": "Tier 10",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Tier 11",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.008
+          ]
+        },
+        {
+          "name": "Tier 12",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 13",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        },
+        {
+          "name": "Tier 14",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.016
+          ]
+        },
+        {
+          "name": "Tier 15",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Peak 0",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 4",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 5",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Peak 6",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Peak 7",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Peak 8",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Peak 9",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Peak 10",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        },
+        {
+          "name": "Peak 11",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        },
+        {
+          "name": "Peak 12",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Peak 13",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Peak 14",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Peak 15",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Dome Steps",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.edgedetect",
+      "title": "Edge Detect",
+      "icon": "lamda",
+      "glsl": "math/extra.edgedetect.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 200.0,
+          "options": [],
+          "init": [
+            16.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.heightblend",
+      "title": "Height Blend",
+      "icon": "lamda",
+      "glsl": "math/extra.heightblend.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Contrast",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height.normal",
+      "title": "Height To Normal",
+      "icon": "normal",
+      "glsl": "math/height.normal.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Strength",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Normal",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Max Slope",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.invert",
+      "title": "Invert",
+      "icon": "fade",
+      "glsl": "math/math.invert.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Factor",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Factor",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.levelindex",
+      "title": "Level Index",
+      "icon": "scale",
+      "glsl": "math/math.levelindex.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Level 1",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p1"
+        },
+        {
+          "name": "Level 2",
+          "type": "FLOAT",
+          "def": 0.4,
+          "expr": "@p2"
+        },
+        {
+          "name": "Level 3",
+          "type": "FLOAT",
+          "def": 0.6,
+          "expr": "@p3"
+        },
+        {
+          "name": "Level 4",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p4"
+        },
+        {
+          "name": "Level 5",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p5"
+        },
+        {
+          "name": "Level 6",
+          "type": "FLOAT",
+          "def": 0.95,
+          "expr": "@p6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Index",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Fraction",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Count",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Level 1",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Level 2",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Level 3",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Level 4",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Level 5",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Level 6",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.levels",
+      "title": "Level Select",
+      "icon": "scale",
+      "glsl": "math/math.levels.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Level 1",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p0"
+        },
+        {
+          "name": "Level 2",
+          "type": "FLOAT",
+          "def": 0.4,
+          "expr": "@p1"
+        },
+        {
+          "name": "Level 3",
+          "type": "FLOAT",
+          "def": 0.6,
+          "expr": "@p2"
+        },
+        {
+          "name": "Level 4",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Class 0",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Class 1",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Class 2",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Class 3",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Class 4",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Level 1",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Level 2",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Level 3",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Level 4",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.maprange",
+      "title": "Map Range",
+      "icon": "scale",
+      "glsl": "math/math.maprange.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "From Min",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "From Max",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "To Min",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "@p2"
+        },
+        {
+          "name": "To Max",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "From Min",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "From Max",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "To Min",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "To Max",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Clamp",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [
+            "Off",
+            "On"
+          ],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.op",
+      "title": "Math",
+      "icon": "lamda",
+      "glsl": "math/math.op.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Operation",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 19.0,
+          "options": [
+            "Add",
+            "Subtract",
+            "Multiply",
+            "Divide",
+            "Min",
+            "Max",
+            "Power",
+            "Abs",
+            "Step",
+            "Floor",
+            "Fract",
+            "Sine",
+            "Sqrt",
+            "Exp",
+            "Round",
+            "Less Than",
+            "Greater Than",
+            "Atan2",
+            "Tanh",
+            "Modulo"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.opk",
+      "title": "Math Const",
+      "icon": "lamda",
+      "glsl": "math/math.opk.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Operation",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 19.0,
+          "options": [
+            "Add",
+            "Subtract",
+            "Multiply",
+            "Divide",
+            "Min",
+            "Max",
+            "Power",
+            "Abs",
+            "Step",
+            "Floor",
+            "Fract",
+            "Sine",
+            "Sqrt",
+            "Exp",
+            "Round",
+            "Less Than",
+            "Greater Than",
+            "Atan2",
+            "Tanh",
+            "Modulo"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Constant",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.ping_pong",
+      "title": "Ping Pong",
+      "icon": "scatter",
+      "glsl": "math/math.ping_pong.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Length",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 1000,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.posterize",
+      "title": "Posterize",
+      "icon": "lamda",
+      "glsl": "math/math.posterize.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Keep Smooth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.select",
+      "title": "Select",
+      "icon": "fade",
+      "glsl": "math/math.select.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "lib.a.sin",
+      "title": "Wave",
+      "icon": "lamda",
+      "glsl": "math/lib.a.sin.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Phase",
+          "kind": "FLOAT",
+          "min": -6.3,
+          "max": 6.3,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Shape",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [
+            "Sine",
+            "Cosine",
+            "Triangle"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.smax",
+      "title": "Smooth Max",
+      "icon": "lamda",
+      "glsl": "math/math.smax.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Smoothness",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.smin",
+      "title": "Smooth Min",
+      "icon": "lamda",
+      "glsl": "math/math.smin.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Smoothness",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.smooth",
+      "title": "Smoothstep",
+      "icon": "gradient",
+      "glsl": "math/math.smooth.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Edge 0",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Edge 1",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.softthreshold",
+      "title": "Soft Threshold",
+      "icon": "lamda",
+      "glsl": "math/math.softthreshold.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.terrace",
+      "title": "Terrace",
+      "icon": "scale",
+      "glsl": "math/math.terrace.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Steps",
+          "type": "FLOAT",
+          "def": 24.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Softness",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p1"
+        },
+        {
+          "name": "Amount",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Result",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            24.0
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height.terrain",
+      "title": "Terrain Relief",
+      "icon": "height",
+      "glsl": "math/height.terrain.glsl",
+      "inputs": [
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Hills",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Detail",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Elevation",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Cold",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wobble",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Coast",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.509
+          ]
+        },
+        {
+          "name": "Shore Ledge",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.03
+          ]
+        },
+        {
+          "name": "Shore Width",
+          "kind": "FLOAT",
+          "min": 0.0005,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.017
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Terrace",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.11
+          ]
+        },
+        {
+          "name": "Inland Span",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.17
+          ]
+        },
+        {
+          "name": "Mountain",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Hill Start",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Hill End",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.68
+          ]
+        },
+        {
+          "name": "Crumble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Crumble Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 24.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Crumble Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Fine Steps",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.007
+          ]
+        }
+      ]
+    },
+    {
+      "id": "height.tiers",
+      "title": "Tier Relief",
+      "icon": "height",
+      "glsl": "math/height.tiers.glsl",
+      "inputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Hill",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Detail",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Region",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Peaks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Land From",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 15.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Shelf",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.035
+          ]
+        },
+        {
+          "name": "Plateau",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Terraces",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Tier 0",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 1",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 2",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 3",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 4",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 5",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Tier 6",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        },
+        {
+          "name": "Tier 7",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.007
+          ]
+        },
+        {
+          "name": "Tier 8",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 9",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.017
+          ]
+        },
+        {
+          "name": "Tier 10",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.033
+          ]
+        },
+        {
+          "name": "Tier 11",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.013
+          ]
+        },
+        {
+          "name": "Tier 12",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Tier 13",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Tier 14",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.027
+          ]
+        },
+        {
+          "name": "Tier 15",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.033
+          ]
+        },
+        {
+          "name": "Peak 0",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 4",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Peak 5",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Peak 6",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Peak 7",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Peak 8",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Peak 9",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Peak 10",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Peak 11",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Peak 12",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Peak 13",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Peak 14",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Peak 15",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "math.value",
+      "title": "Value",
+      "icon": "scale",
+      "glsl": "color/color.value.glsl",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Value",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

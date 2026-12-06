@@ -1,0 +1,37 @@
+float th = ({i1} - 0.5) * 6.2831853;
+float sd = float({i3});
+vec3 off = vec3(sd * 7.13, sd * 3.71, sd * 5.29);
+float rad = max({i2}, 0.25);
+float dl = 0.0;
+float dt = 0.0;
+float sc = 1.0;
+float am = {p0};
+float cap = smoothstep(0.27, 0.2, {i0}) + smoothstep(0.73, 0.8, {i0});
+float pf = mix(0.2, 1.0, {i2});
+for (int k = 0; k < 3; k++) {
+    float al = {p1} * sc;
+    float ac = {p2} * sc;
+    float ea = 0.3 / (al * rad);
+    float el = 0.3 / ac;
+    float z0 = 31.0 * float(k) + 17.0;
+    vec3 o2 = off + vec3(13.0 * float(k));
+    float pa = blFbm(vec3(al * cos(th + ea) * {i2}, al * sin(th + ea) * {i2}, ac * {i0} + z0) + o2, 1.5, 0.45, 2.0);
+    float pb = blFbm(vec3(al * cos(th - ea) * {i2}, al * sin(th - ea) * {i2}, ac * {i0} + z0) + o2, 1.5, 0.45, 2.0);
+    float pc = blFbm(vec3(al * cos(th) * {i2}, al * sin(th) * {i2}, ac * ({i0} + el) + z0) + o2, 1.5, 0.45, 2.0);
+    float pd = blFbm(vec3(al * cos(th) * {i2}, al * sin(th) * {i2}, ac * ({i0} - el) + z0) + o2, 1.5, 0.45, 2.0);
+    float ck = pf * (1.0 - cap * (0.35 + 0.6 * min(float(k) / 2.0, 1.0)));
+    dl += am * ck * (pa - pb) / 0.36;
+    dt -= am * ck * (pc - pd) / 0.36 * ac / (al * rad);
+    sc *= 2.4;
+    am *= {p3};
+}
+float rp = 0.0;
+for (int k = 0; k < 2; k++) {
+    float fk = float(k);
+    float n = max(floor({p5} * (1.0 + 1.1 * fk) + 0.5), 1.0);
+    float ph = 12.5663706 * blFbm(vec3(off.x + 3.1 * fk, off.y + 1.7 * fk, {p6} * {i0} + 90.0 + 23.0 * fk), 2.0, 0.5, 2.0);
+    float ra = clamp(1.0 + 0.5 * (blFbm(vec3(off.y + 5.3 * fk, off.z + 2.9 * fk, {p6} * 0.5 * {i0} + 140.0 + 19.0 * fk), 2.0, 0.5, 2.0) - 0.5) / 0.087, 0.4, 1.6);
+    rp += (fk > 0.5 ? 0.6 : 1.0) * ra * sin(n * th + ph);
+}
+{o0} = {i0} + dl + {p4} * rp * pf * (1.0 - 0.7 * cap);
+{o1} = {i1} + dt / 6.2831853;

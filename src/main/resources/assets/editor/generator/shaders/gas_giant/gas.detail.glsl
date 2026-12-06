@@ -1,0 +1,12 @@
+float th = ({i1} - 0.5) * 6.2831853;
+float sd = float({i3});
+vec3 off = vec3(sd * 7.13, sd * 3.71, sd * 5.29);
+float cw = cos(th) * {i2};
+float sw = sin(th) * {i2};
+float st = (blFbm(vec3(0.6 * cw, 0.6 * sw, 70.0 * {i0} + 9.0) + off, 1.2, 0.4, 2.0) - 0.5) / 0.087;
+float k = 1.0 / {p2};
+vec3 q = vec3(5.0 * k * cw, 5.0 * k * sw, 40.0 * k * {i0} + 3.1) + off;
+vec3 wv = vec3(blFbm(q + vec3(11.0), 2.0, 0.5, 2.0) - 0.5, blFbm(q + vec3(23.0), 2.0, 0.5, 2.0) - 0.5, blFbm(q + vec3(37.0), 2.0, 0.5, 2.0) - 0.5);
+float ch = (blFbm(q + 1.2 * wv + vec3(51.0), 3.0, 0.55, 2.0) - 0.5) / 0.0785;
+float a = smoothstep(0.15, 0.7, clamp({i4}, 0.0, 1.0));
+{o0} = {p0} * st + {p1} * clamp(ch * 2.0, -1.0, 1.0) * a;

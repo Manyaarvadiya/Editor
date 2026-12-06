@@ -1,0 +1,34 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="PolyForm-Noncommercial-1.0.0"
+
+[[mods]]
+modId="editor"
+version="0.7.1"
+displayName="CH Editor"
+displayURL="https://discord.gg/XgRm5YefPk"
+logoFile="logo.png"
+credits="GHO__ST"
+authors="GHO__ST"
+description="Easily create or modify solar systems, planets, and addon content through an intuitive editor interface. Dynamically update game data and instantly export your configurations as a ready-to-use Minecraft datapack and resourcepack in one FOR COSMIC HORIZONS"
+
+[[dependencies.editor]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1]"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.editor]]
+modId="cosmos"
+mandatory=true
+versionRange="*"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.editor]]
+modId="spheromatic"
+mandatory=false
+versionRange="*"
+ordering="AFTER"
+side="BOTH"

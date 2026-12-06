@@ -1,0 +1,11 @@
+float sea = {p0};
+float on = smoothstep(sea - 0.003, sea + 0.003, {i0});
+float x = ({i0} - sea) / max({p2}, 0.0005);
+float xw = clamp(fwidth(x) * 1.2, 0.03, 0.5);
+float shore = {p1} * smoothstep(1.0 - xw, 1.0, x);
+float u = clamp(({i1} + ({i2} - 0.5) * {p8} - {p3}) / max({p4} - {p3}, 0.001), 0.0, 1.0);
+float ns = float({p5});
+float t = u * ns;
+float w = clamp(fwidth(t) * 0.8, 0.015, 0.1);
+float st = (floor(t) + smoothstep(1.0 - w, 1.0, fract(t))) / ns;
+{o0} = on * (shore + {p6} * pow(max(st, 0.0), {p7}));

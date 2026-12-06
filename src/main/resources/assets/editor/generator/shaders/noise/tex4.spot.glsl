@@ -1,0 +1,9 @@
+ivec3 sc = ivec3(int(floor({i1} + 0.5)), 5 + {p0}, 11);
+vec3 dir = vec3(hashCell(sc, 1), hashCell(sc, 2), hashCell(sc, 3)) * 2.0 - 1.0;
+dir /= max(max(abs(dir.x), abs(dir.y)), max(abs(dir.z), 0.001));
+float d = length({i0} * 2.0 - 1.0 - dir);
+float dome = 1.0 - smoothstep(0.0, 1.0, d / {p1});
+float pit = 1.0 - smoothstep(0.0, 1.0, d / max({p1} * {p3}, 0.0001));
+float add = {p2} * dome - {p4} * pit;
+{o0} = {i2} + add;
+{o1} = add;

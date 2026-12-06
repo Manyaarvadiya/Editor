@@ -1,0 +1,6077 @@
+{
+  "category": "Terrain",
+  "nodes": [
+    {
+      "id": "terrain.basin_field",
+      "title": "Basin Field",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.basin_field.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Persistence",
+          "type": "FLOAT",
+          "def": 0.46,
+          "expr": "@p2"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 1.8,
+          "expr": "@p3"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p4"
+        },
+        {
+          "name": "Low",
+          "type": "FLOAT",
+          "def": 0.02,
+          "expr": "@p5"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p6"
+        },
+        {
+          "name": "Edge Frequency",
+          "type": "FLOAT",
+          "def": 14.0,
+          "expr": "@p7"
+        },
+        {
+          "name": "Edge Amount",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p8"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Raw",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.46
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.8
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Low",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Edge Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Edge Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.basin",
+      "title": "Basins",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.basin.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "High",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.ray_craters",
+      "title": "Bright Craters",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.ray_craters.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.24
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Brightness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Relief",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.canyon",
+      "title": "Canyons",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.canyon.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Detail",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.channel_cascade",
+      "title": "Channel Cascade",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.channel_cascade.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "Frequency Step",
+          "type": "FLOAT",
+          "def": 1.7,
+          "expr": "@p2"
+        },
+        {
+          "name": "Warp Ratio",
+          "type": "FLOAT",
+          "def": 1.75,
+          "expr": "@p3"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.28,
+          "expr": "@p4"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 1.5,
+          "expr": "@p5"
+        },
+        {
+          "name": "Width Step",
+          "type": "FLOAT",
+          "def": 0.88,
+          "expr": "@p6"
+        },
+        {
+          "name": "Mask Frequency",
+          "type": "FLOAT",
+          "def": 2.2,
+          "expr": "@p7"
+        },
+        {
+          "name": "Mask Low",
+          "type": "FLOAT",
+          "def": -0.4,
+          "expr": "@p8"
+        },
+        {
+          "name": "Mask Step",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p9"
+        },
+        {
+          "name": "Tier Depth",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p10"
+        },
+        {
+          "name": "Groove",
+          "type": "FLOAT",
+          "def": 0.7,
+          "expr": "@p11"
+        },
+        {
+          "name": "Branch Amount",
+          "type": "FLOAT",
+          "def": 0.6,
+          "expr": "@p12"
+        },
+        {
+          "name": "Lip",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p13"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Line",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Count",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Frequency Step",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.7
+          ]
+        },
+        {
+          "name": "Warp Ratio",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.75
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.28
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Width Step",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 1.5,
+          "options": [],
+          "init": [
+            0.88
+          ]
+        },
+        {
+          "name": "Mask Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Mask Low",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            -0.4
+          ]
+        },
+        {
+          "name": "Mask Step",
+          "kind": "FLOAT",
+          "min": -0.5,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Tier Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Groove",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Branch Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Lip",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.channel_layer",
+      "title": "Channel Layer",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.channel_layer.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 3.5,
+          "expr": "@p1"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p2"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 1.3,
+          "expr": "@p3"
+        },
+        {
+          "name": "Mask Frequency",
+          "type": "FLOAT",
+          "def": 2.2,
+          "expr": "@p4"
+        },
+        {
+          "name": "Mask Low",
+          "type": "FLOAT",
+          "def": -0.3,
+          "expr": "@p5"
+        },
+        {
+          "name": "Tier Depth",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p7"
+        },
+        {
+          "name": "Groove",
+          "type": "FLOAT",
+          "def": 0.35,
+          "expr": "@p8"
+        },
+        {
+          "name": "Branch Amount",
+          "type": "FLOAT",
+          "def": 0.7,
+          "expr": "@p9"
+        },
+        {
+          "name": "Branch Frequency",
+          "type": "FLOAT",
+          "def": 3.6,
+          "expr": "@p10"
+        },
+        {
+          "name": "Lip",
+          "type": "FLOAT",
+          "def": 0.25,
+          "expr": "@p11"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Line",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.5
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.3
+          ]
+        },
+        {
+          "name": "Mask Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Mask Low",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            -0.3
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Tier Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Groove",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Branch Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Branch Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            3.6
+          ]
+        },
+        {
+          "name": "Lip",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.climate",
+      "title": "Climate Bands",
+      "icon": "position",
+      "glsl": "terrain/extra.climate.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Wobble",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Polar",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temperate",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Tropical",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wobble Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.6,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Lapse Rate",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Polar Edge",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Tropic Edge",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.climate",
+      "title": "Climate Zones",
+      "icon": "sky",
+      "glsl": "terrain/world.climate.glsl",
+      "inputs": [
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Moisture",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Temp Jitter",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Moist Jitter",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Moisture",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temp Zone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Moist Zone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cold",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Elevation",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cold Factor",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Temp Jitter Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Moist Jitter Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Temp Level 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.42
+          ]
+        },
+        {
+          "name": "Temp Level 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.452
+          ]
+        },
+        {
+          "name": "Temp Level 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.518
+          ]
+        },
+        {
+          "name": "Temp Level 4",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Moist Level 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.43
+          ]
+        },
+        {
+          "name": "Moist Level 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.47
+          ]
+        },
+        {
+          "name": "Moist Level 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.505
+          ]
+        },
+        {
+          "name": "Moist Level 4",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.545
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.cones",
+      "title": "Cones",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.cones.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.8,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.continent",
+      "title": "Continent",
+      "icon": "height",
+      "glsl": "terrain/world.continent.glsl",
+      "inputs": [
+        {
+          "name": "Coast Noise",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "River Noise",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Lake Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lake Depth",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Ocean Cover",
+          "type": "FLOAT",
+          "def": 54.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Coast",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Land Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Fresh Water",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lake",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lake Depth",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Inland",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Beach",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.509
+          ]
+        },
+        {
+          "name": "Inland Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.575
+          ]
+        },
+        {
+          "name": "Lake Coast Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.54
+          ]
+        },
+        {
+          "name": "River Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.477
+          ]
+        },
+        {
+          "name": "River High",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.486
+          ]
+        },
+        {
+          "name": "Beach Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.2,
+          "options": [],
+          "init": [
+            0.0075
+          ]
+        },
+        {
+          "name": "Lake Fade",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Cover Offset",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            54.7
+          ]
+        },
+        {
+          "name": "Cover Span",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            109.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.continents",
+      "title": "Continent Shape",
+      "icon": "position",
+      "glsl": "terrain/extra.continents.glsl",
+      "inputs": [
+        {
+          "name": "Noise",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Detail",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Coast",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Land Share",
+          "kind": "FLOAT",
+          "min": 0.05,
+          "max": 0.95,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Detail Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.18
+          ]
+        },
+        {
+          "name": "Coast Width",
+          "kind": "FLOAT",
+          "min": 0.002,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Edge Sharpness",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.crack_layer",
+      "title": "Crack Layer",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.crack_layer.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 5.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 12.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p2"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p3"
+        },
+        {
+          "name": "Mask Frequency",
+          "type": "FLOAT",
+          "def": 2.6,
+          "expr": "@p4"
+        },
+        {
+          "name": "Mask Low",
+          "type": "FLOAT",
+          "def": 0.05,
+          "expr": "@p5"
+        },
+        {
+          "name": "Tier Depth",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p7"
+        },
+        {
+          "name": "Groove",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p8"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Line",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Mask Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            2.6
+          ]
+        },
+        {
+          "name": "Mask Low",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Tier Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Groove",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.crater_cascade",
+      "title": "Crater Cascade",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.crater_cascade.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Zone",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "Scale Step",
+          "type": "FLOAT",
+          "def": 1.45,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.42,
+          "expr": "@p3"
+        },
+        {
+          "name": "Density Step",
+          "type": "FLOAT",
+          "def": 0.86,
+          "expr": "@p4"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p5"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p6"
+        },
+        {
+          "name": "Ring Chance",
+          "type": "FLOAT",
+          "def": 0.14,
+          "expr": "@p7"
+        },
+        {
+          "name": "Dent",
+          "type": "FLOAT",
+          "def": 1.05,
+          "expr": "@p8"
+        },
+        {
+          "name": "Ring",
+          "type": "FLOAT",
+          "def": 0.4,
+          "expr": "@p9"
+        },
+        {
+          "name": "Relief",
+          "type": "FLOAT",
+          "def": 0.4,
+          "expr": "@p10"
+        },
+        {
+          "name": "Relief Step",
+          "type": "FLOAT",
+          "def": 0.93,
+          "expr": "@p11"
+        },
+        {
+          "name": "Wobble",
+          "type": "FLOAT",
+          "def": 0.08,
+          "expr": "@p12"
+        },
+        {
+          "name": "Dent Jitter",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p13"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Count",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 10.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Scale Step",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.45
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.42
+          ]
+        },
+        {
+          "name": "Density Step",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 1.5,
+          "options": [],
+          "init": [
+            0.86
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Ring Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.14
+          ]
+        },
+        {
+          "name": "Dent",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.05
+          ]
+        },
+        {
+          "name": "Ring",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Relief",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Relief Step",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 1.5,
+          "options": [],
+          "init": [
+            0.93
+          ]
+        },
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Dent Jitter",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.craters",
+      "title": "Crater Field",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.craters.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Rim",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.crater_layer",
+      "title": "Crater Layer",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.crater_layer.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Zone",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 9.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p1"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.46,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p3"
+        },
+        {
+          "name": "Ring Chance",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p4"
+        },
+        {
+          "name": "Dent",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p6"
+        },
+        {
+          "name": "Ring",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "@p7"
+        },
+        {
+          "name": "Relief",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p8"
+        },
+        {
+          "name": "Pit",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "@p9"
+        },
+        {
+          "name": "Wobble",
+          "type": "FLOAT",
+          "def": 0.06,
+          "expr": "@p10"
+        },
+        {
+          "name": "Dent Jitter",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "@p11"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.46
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Ring Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Dent",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Ring",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Relief",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Pit",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Dent Jitter",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.crevasse",
+      "title": "Crevasses",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.crevasse.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.3,
+          "options": [],
+          "init": [
+            0.015
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.dune_field",
+      "title": "Dune Field",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.dune_field.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Direction",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 6.2832,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Stretch",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 16,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.dunes",
+      "title": "Dune Ridges",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.dunes.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Wave",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Sharpness",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.zones",
+      "title": "Elevation Zones",
+      "icon": "position",
+      "glsl": "terrain/extra.zones.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Deep Sea",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Shallows",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Beach",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lowland",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Highland",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mountain",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Snow Cap",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Beach Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.2,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Highland",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.62
+          ]
+        },
+        {
+          "name": "Mountain",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.74
+          ]
+        },
+        {
+          "name": "Snow Line",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.88
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.0005,
+          "max": 0.2,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.erosion_ridges",
+      "title": "Eroded Ridges",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.erosion_ridges.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Sharpness",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Erosion",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.gullies",
+      "title": "Gullies",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.gullies.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Stretch",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.craterpit",
+      "title": "Impact Pit",
+      "icon": "scatter",
+      "glsl": "terrain/std.craterpit.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Rim",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Rim Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        },
+        {
+          "name": "Rim Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.biomes",
+      "title": "Land Biomes",
+      "icon": "gradient",
+      "glsl": "terrain/world.biomes.glsl",
+      "inputs": [
+        {
+          "name": "Temp Zone",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": null
+        },
+        {
+          "name": "Moist Zone",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": null
+        },
+        {
+          "name": "Inland",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Beach",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Hills",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Variation A",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Variation B",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Peak",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Variation A Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.49
+          ]
+        },
+        {
+          "name": "Variation B Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Variation C Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.56
+          ]
+        },
+        {
+          "name": "Peak Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Snow Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Snow Shade Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Snowy Taiga Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Tundra Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            11.0
+          ]
+        },
+        {
+          "name": "Taiga Dark Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Taiga Light Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            13.0
+          ]
+        },
+        {
+          "name": "Birch Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Forest Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            15.0
+          ]
+        },
+        {
+          "name": "Dark Forest Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            16.0
+          ]
+        },
+        {
+          "name": "Plains Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            17.0
+          ]
+        },
+        {
+          "name": "Plains Light Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            18.0
+          ]
+        },
+        {
+          "name": "Stone Dark Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            19.0
+          ]
+        },
+        {
+          "name": "Swamp Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            20.0
+          ]
+        },
+        {
+          "name": "Swamp Dark Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            21.0
+          ]
+        },
+        {
+          "name": "Jungle Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            22.0
+          ]
+        },
+        {
+          "name": "Jungle Light Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            23.0
+          ]
+        },
+        {
+          "name": "Savanna Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            24.0
+          ]
+        },
+        {
+          "name": "Savanna Dark Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            25.0
+          ]
+        },
+        {
+          "name": "Sand Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            26.0
+          ]
+        },
+        {
+          "name": "Sand Dark Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            27.0
+          ]
+        },
+        {
+          "name": "Mesa Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            28.0
+          ]
+        },
+        {
+          "name": "Mesa Red Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            29.0
+          ]
+        },
+        {
+          "name": "Stone Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            30.0
+          ]
+        },
+        {
+          "name": "Gravel Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            31.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planet.latbands",
+      "title": "Latitude Bands",
+      "icon": "position",
+      "glsl": "terrain/planet.latbands.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Bands",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Offset",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.lava",
+      "title": "Lava Channels",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.lava.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.mesa",
+      "title": "Mesas",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.mesa.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Roundness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.mountain_range",
+      "title": "Mountain Range",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.mountain_range.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Range Scale",
+          "kind": "FLOAT",
+          "min": 0.05,
+          "max": 16,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        },
+        {
+          "name": "Sharpness",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 4,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Coverage",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.range",
+      "title": "Mountain Range (Masked)",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.range.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "High",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.65
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.plateau",
+      "title": "Plateau",
+      "icon": "position",
+      "glsl": "terrain/extra.plateau.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Flatten",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.plateau_layer",
+      "title": "Plateau Layer",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.plateau_layer.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 2.4,
+          "expr": "@p0"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 5.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.14,
+          "expr": "@p2"
+        },
+        {
+          "name": "Threshold",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p3"
+        },
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 0.04,
+          "expr": "@p4"
+        },
+        {
+          "name": "Edge Frequency",
+          "type": "FLOAT",
+          "def": 24.0,
+          "expr": "@p5"
+        },
+        {
+          "name": "Edge Detail",
+          "type": "FLOAT",
+          "def": 0.05,
+          "expr": "@p6"
+        },
+        {
+          "name": "Tier Lift",
+          "type": "FLOAT",
+          "def": 0.45,
+          "expr": "@p8"
+        },
+        {
+          "name": "Rise",
+          "type": "FLOAT",
+          "def": 0.7,
+          "expr": "@p9"
+        },
+        {
+          "name": "Rim",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p10"
+        },
+        {
+          "name": "Step Gap",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p12"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Plateau",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            2.4
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.14
+          ]
+        },
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Edge",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.04
+          ]
+        },
+        {
+          "name": "Edge Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 96.0,
+          "options": [],
+          "init": [
+            24.0
+          ]
+        },
+        {
+          "name": "Edge Detail",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.4,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Tier Lift",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Rise",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Rim",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Step Gap",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.plateau",
+      "title": "Plateau Steps",
+      "icon": "lamda",
+      "glsl": "terrain/lib.t.plateau.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Cliff",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planet.poleblend",
+      "title": "Pole Blend",
+      "icon": "position",
+      "glsl": "terrain/planet.poleblend.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Equator Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Value",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Pole Start",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Pole End",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.95
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planet.poles",
+      "title": "Poles and Equator",
+      "icon": "position",
+      "glsl": "terrain/planet.poles.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Poles",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Equator",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "North Pole",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "South Pole",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Pole Start",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Pole End",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.92
+          ]
+        },
+        {
+          "name": "Equator Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Equator Soft",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.ravine_layer",
+      "title": "Ravine Layer",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.ravine_layer.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 1.2,
+          "expr": "@p0"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 2.2,
+          "expr": "@p1"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.45,
+          "expr": "@p2"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 6.0,
+          "expr": "@p3"
+        },
+        {
+          "name": "Wall Softness",
+          "type": "FLOAT",
+          "def": 2.5,
+          "expr": "@p4"
+        },
+        {
+          "name": "Mask Frequency",
+          "type": "FLOAT",
+          "def": 1.6,
+          "expr": "@p5"
+        },
+        {
+          "name": "Mask Low",
+          "type": "FLOAT",
+          "def": 0.15,
+          "expr": "@p6"
+        },
+        {
+          "name": "Tier Depth",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p8"
+        },
+        {
+          "name": "Depth",
+          "type": "FLOAT",
+          "def": 5.0,
+          "expr": "@p9"
+        },
+        {
+          "name": "Rim",
+          "type": "FLOAT",
+          "def": 1.6,
+          "expr": "@p10"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Floor",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 40.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Wall Softness",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            2.5
+          ]
+        },
+        {
+          "name": "Mask Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.6
+          ]
+        },
+        {
+          "name": "Mask Low",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Tier Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 20.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Rim",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.hills",
+      "title": "Rolling Hills",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.hills.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Flatness",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.sea_level",
+      "title": "Sea Level",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.sea_level.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Depth",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Shore",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Shore Width",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.03
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.t.sinks",
+      "title": "Sinkholes",
+      "icon": "scatter",
+      "glsl": "terrain/lib.t.sinks.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.slope_mask",
+      "title": "Slope Mask",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.slope_mask.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Slope",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Gain",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4096,
+          "options": [],
+          "init": [
+            256.0
+          ]
+        },
+        {
+          "name": "Low",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "High",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.surface_biomes",
+      "title": "Surface Biomes",
+      "icon": "gradient",
+      "glsl": "terrain/terrain.surface_biomes.glsl",
+      "inputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": null
+        },
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Composition",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Maturity",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Patch",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Melt",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Rays",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Sparkle",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Family",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Step",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Basin Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Basin Rim Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Bright Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Dark Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.56
+          ]
+        },
+        {
+          "name": "Dust Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.65
+          ]
+        },
+        {
+          "name": "Loose Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.68
+          ]
+        },
+        {
+          "name": "Debris Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.66
+          ]
+        },
+        {
+          "name": "Fresh Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.38
+          ]
+        },
+        {
+          "name": "Mature Level",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.62
+          ]
+        },
+        {
+          "name": "Basin Tier Low",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            -0.4
+          ]
+        },
+        {
+          "name": "Basin Tier High",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            4.2
+          ]
+        },
+        {
+          "name": "Upland Tier Low",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.8
+          ]
+        },
+        {
+          "name": "Upland Tier High",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            9.2
+          ]
+        },
+        {
+          "name": "Melt Floor Tier",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.surface_relief",
+      "title": "Surface Relief",
+      "icon": "height",
+      "glsl": "terrain/terrain.surface_relief.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Broad Frequency",
+          "type": "FLOAT",
+          "def": 2.6,
+          "expr": "@p0"
+        },
+        {
+          "name": "Broad Amount",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p1"
+        },
+        {
+          "name": "Rough Frequency",
+          "type": "FLOAT",
+          "def": 17.0,
+          "expr": "@p2"
+        },
+        {
+          "name": "Rough Amount",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p3"
+        },
+        {
+          "name": "Grain Frequency",
+          "type": "FLOAT",
+          "def": 40.0,
+          "expr": "@p4"
+        },
+        {
+          "name": "Grain Amount",
+          "type": "FLOAT",
+          "def": 0.25,
+          "expr": "@p5"
+        },
+        {
+          "name": "Basin Sink",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p6"
+        },
+        {
+          "name": "Hill Frequency",
+          "type": "FLOAT",
+          "def": 14.0,
+          "expr": "@p8"
+        },
+        {
+          "name": "Hill Amount",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p9"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Broad Frequency",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            2.6
+          ]
+        },
+        {
+          "name": "Broad Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Rough Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            17.0
+          ]
+        },
+        {
+          "name": "Rough Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Grain Frequency",
+          "kind": "FLOAT",
+          "min": 4.0,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            40.0
+          ]
+        },
+        {
+          "name": "Grain Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Basin Sink",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Hill Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Hill Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.tier_quantize",
+      "title": "Tier Quantize",
+      "icon": "image",
+      "glsl": "terrain/terrain.tier_quantize.glsl",
+      "inputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Index",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Step Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.tier_relief",
+      "title": "Tier Relief Height",
+      "icon": "height",
+      "glsl": "terrain/terrain.tier_relief.glsl",
+      "inputs": [
+        {
+          "name": "Crater Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Tier Relief",
+          "type": "FLOAT",
+          "def": 1.4,
+          "expr": "@p0"
+        },
+        {
+          "name": "Edge Softness",
+          "type": "FLOAT",
+          "def": 0.25,
+          "expr": "@p1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Tier Relief",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        },
+        {
+          "name": "Edge Softness",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.tone_palette",
+      "title": "Tone Palette",
+      "icon": "gradient",
+      "glsl": "terrain/terrain.tone_palette.glsl",
+      "inputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": null
+        },
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Composition",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Maturity",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Patch",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Upland Dark",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            54.0
+          ]
+        },
+        {
+          "name": "Upland Light",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            158.0
+          ]
+        },
+        {
+          "name": "Basin Dark",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            50.0
+          ]
+        },
+        {
+          "name": "Basin Light",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            108.0
+          ]
+        },
+        {
+          "name": "Tier Low",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            -0.5
+          ]
+        },
+        {
+          "name": "Tier High",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            8.5
+          ]
+        },
+        {
+          "name": "Tint",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Min Grey",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            44.0
+          ]
+        },
+        {
+          "name": "Max Grey",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 255.0,
+          "options": [],
+          "init": [
+            168.0
+          ]
+        },
+        {
+          "name": "Grey Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            20.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.upland_tier",
+      "title": "Upland Tier",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.upland_tier.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Basin",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Base Tier",
+          "type": "FLOAT",
+          "def": 5.5,
+          "expr": "@p0"
+        },
+        {
+          "name": "Basin Depth",
+          "type": "FLOAT",
+          "def": 4.9,
+          "expr": "@p1"
+        },
+        {
+          "name": "Broad Amount",
+          "type": "FLOAT",
+          "def": 1.8,
+          "expr": "@p2"
+        },
+        {
+          "name": "Detail Frequency",
+          "type": "FLOAT",
+          "def": 16.0,
+          "expr": "@p3"
+        },
+        {
+          "name": "Detail Amount",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p4"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 9.0,
+          "expr": "@p5"
+        },
+        {
+          "name": "Warp Amount",
+          "type": "FLOAT",
+          "def": 0.07,
+          "expr": "@p6"
+        },
+        {
+          "name": "Mottle Frequency",
+          "type": "FLOAT",
+          "def": 10.0,
+          "expr": "@p7"
+        },
+        {
+          "name": "Mottle Amount",
+          "type": "FLOAT",
+          "def": 1.1,
+          "expr": "@p8"
+        },
+        {
+          "name": "Patch Frequency",
+          "type": "FLOAT",
+          "def": 7.0,
+          "expr": "@p10"
+        },
+        {
+          "name": "Patch Amount",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p11"
+        },
+        {
+          "name": "Patch Warp",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p12"
+        },
+        {
+          "name": "Basin Calm",
+          "type": "FLOAT",
+          "def": 0.7,
+          "expr": "@p13"
+        },
+        {
+          "name": "Speckle Frequency",
+          "type": "FLOAT",
+          "def": 26.0,
+          "expr": "@p14"
+        },
+        {
+          "name": "Speckle Amount",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p15"
+        },
+        {
+          "name": "Seed Offset",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tier",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Base Tier",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            5.5
+          ]
+        },
+        {
+          "name": "Basin Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            4.9
+          ]
+        },
+        {
+          "name": "Broad Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.8
+          ]
+        },
+        {
+          "name": "Detail Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            16.0
+          ]
+        },
+        {
+          "name": "Detail Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Warp Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.07
+          ]
+        },
+        {
+          "name": "Mottle Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Mottle Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.1
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            101.0
+          ]
+        },
+        {
+          "name": "Patch Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Patch Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Patch Warp",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Basin Calm",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        },
+        {
+          "name": "Speckle Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 96.0,
+          "options": [],
+          "init": [
+            26.0
+          ]
+        },
+        {
+          "name": "Speckle Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.valley_carve",
+      "title": "Valley Carve",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.valley_carve.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Valley",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terrain.domain_warp",
+      "title": "Warped Height",
+      "icon": "scatter",
+      "glsl": "terrain/terrain.domain_warp.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.water",
+      "title": "Water Colors",
+      "icon": "fade",
+      "glsl": "terrain/world.water.glsl",
+      "inputs": [
+        {
+          "name": "Coast",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Depth Noise",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Fresh Water",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lake",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Lake Depth",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temp Zone",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Depth Noise",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.13
+          ]
+        },
+        {
+          "name": "Band 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.39
+          ]
+        },
+        {
+          "name": "Band 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.42
+          ]
+        },
+        {
+          "name": "Band 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.445
+          ]
+        },
+        {
+          "name": "Band 4",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.467
+          ]
+        },
+        {
+          "name": "Band 5",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.486
+          ]
+        },
+        {
+          "name": "Band 6",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Lake Shallow Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Lake Deep Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.65
+          ]
+        },
+        {
+          "name": "Deep Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Ocean Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Ocean Light Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Shallow Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Shelf 1 Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            32.0
+          ]
+        },
+        {
+          "name": "Shelf 2 Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            32.0
+          ]
+        },
+        {
+          "name": "Shelf Edge Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            34.0
+          ]
+        },
+        {
+          "name": "Lagoon Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Cold Deep Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            35.0
+          ]
+        },
+        {
+          "name": "Warm Deep Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            36.0
+          ]
+        },
+        {
+          "name": "River Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Ice Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Snow Shade Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Lake Shallow Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            37.0
+          ]
+        },
+        {
+          "name": "Lake Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            38.0
+          ]
+        },
+        {
+          "name": "Lake Deep Tone",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 63.0,
+          "options": [],
+          "init": [
+            39.0
+          ]
+        }
+      ]
+    }
+  ]
+}

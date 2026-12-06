@@ -1,0 +1,2162 @@
+{
+  "category": "Gas Giant",
+  "nodes": [
+    {
+      "id": "gas.clouds",
+      "title": "Dash Cloud Chains",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.clouds.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Clouds",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Streaks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cloud Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Cloud Size",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Streaks",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.15,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Streak Length",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        },
+        {
+          "name": "Streak Fineness",
+          "kind": "FLOAT",
+          "min": 8.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.ice_belts",
+      "title": "Deep Ice Belts",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.ice_belts.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Calm Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ],
+      "needs": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gas.billows",
+      "title": "Gas Billows",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.billows.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Stir",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Slide",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            45.0
+          ]
+        },
+        {
+          "name": "Lift",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 120.0,
+          "options": [],
+          "init": [
+            20.0
+          ]
+        },
+        {
+          "name": "Wavelength",
+          "kind": "FLOAT",
+          "min": 12.0,
+          "max": 600.0,
+          "options": [],
+          "init": [
+            100.0
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            16.0
+          ]
+        },
+        {
+          "name": "Intermittency",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Octave Ratio",
+          "kind": "FLOAT",
+          "min": 1.2,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Octave Decay",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Cap Billows",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        },
+        {
+          "name": "Profile",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 4,
+          "options": [
+            "Default",
+            "Calm",
+            "Deep",
+            "Pale",
+            "Stepped"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.detail",
+      "title": "Gas Detail",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.detail.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Activity",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Detail",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Streaks",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.2,
+          "options": [],
+          "init": [
+            0.04
+          ]
+        },
+        {
+          "name": "Turbulence",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.11
+          ]
+        },
+        {
+          "name": "Turbulence Size",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 5.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.mixer",
+      "title": "Gas Mixer",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.mixer.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Stir",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.1,
+          "options": [],
+          "init": [
+            0.009
+          ]
+        },
+        {
+          "name": "Eddy Along",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            2.5
+          ]
+        },
+        {
+          "name": "Eddy Across",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Intermittency",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Decay",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.72
+          ]
+        },
+        {
+          "name": "Refine",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.ramp",
+      "title": "Gas Palette",
+      "icon": "image",
+      "glsl": "gas_giant/gas.ramp.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            11.0
+          ]
+        },
+        {
+          "name": "Deep",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.51,
+            0.239,
+            0.153,
+            1.0
+          ]
+        },
+        {
+          "name": "Dark",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.69,
+            0.4,
+            0.22,
+            1.0
+          ]
+        },
+        {
+          "name": "Mid",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.91,
+            0.573,
+            0.294,
+            1.0
+          ]
+        },
+        {
+          "name": "Light",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.969,
+            0.773,
+            0.486,
+            1.0
+          ]
+        },
+        {
+          "name": "Bright",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.984,
+            0.969,
+            0.855,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.nest",
+      "title": "Gas Swirl Nest",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.nest.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Stir",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.1,
+          "options": [],
+          "init": [
+            0.006
+          ]
+        },
+        {
+          "name": "Eddy Along",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            1.6
+          ]
+        },
+        {
+          "name": "Eddy Across",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Intermittency",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.45
+          ]
+        },
+        {
+          "name": "Decay",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Refine",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.swirls",
+      "title": "Gas Swirls",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.swirls.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Amplitude",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.0048
+          ]
+        },
+        {
+          "name": "Along",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.6
+          ]
+        },
+        {
+          "name": "Across",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            24.0
+          ]
+        },
+        {
+          "name": "Fine Ratio",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.5,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Ripples",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.01,
+          "options": [],
+          "init": [
+            0.0011
+          ]
+        },
+        {
+          "name": "Ripple Count",
+          "kind": "FLOAT",
+          "min": 2.0,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            23.0
+          ]
+        },
+        {
+          "name": "Shear",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            20.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.turb",
+      "title": "Gas Turbulence",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.turb.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Calm Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Amplitude",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.003
+          ]
+        },
+        {
+          "name": "Waves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Wave Low",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Wave High",
+          "kind": "FLOAT",
+          "min": 8.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            110.0
+          ]
+        },
+        {
+          "name": "Tilt",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Mix",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Evenness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Swirls",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.02,
+          "options": [],
+          "init": [
+            0.001
+          ]
+        },
+        {
+          "name": "Swirl Size",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 5.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Swirl Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Cap Rounding",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Cap Waves",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.wind",
+      "title": "Gas Wind",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.wind.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.004
+          ]
+        },
+        {
+          "name": "Blur",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.004
+          ]
+        },
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.golden_belts",
+      "title": "Golden Banded Belts",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.golden_belts.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Calm Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Layering",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Layer Size",
+          "kind": "FLOAT",
+          "min": 20.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            70.0
+          ]
+        }
+      ],
+      "needs": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gas.haze_dashes",
+      "title": "Haze Dash Clouds",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.haze_dashes.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Clouds",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Streaks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cloud Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Cloud Size",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Streaks",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.15,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Streak Length",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        },
+        {
+          "name": "Streak Fineness",
+          "kind": "FLOAT",
+          "min": 8.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.jets",
+      "title": "Jet Bands",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.jets.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Activity",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Belts",
+          "kind": "FLOAT",
+          "min": 3.0,
+          "max": 60.0,
+          "options": [],
+          "init": [
+            19.0
+          ]
+        },
+        {
+          "name": "Contrast",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.streams",
+      "title": "Jet Streams and Storms",
+      "icon": "position",
+      "glsl": "gas_giant/gas.streams.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Flow",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Jets",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Speed",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.4,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Irregular",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Storms",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Storm Size",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.3,
+          "options": [],
+          "init": [
+            0.07
+          ]
+        },
+        {
+          "name": "Storm Spin",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Great Storm",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Polar Vortex",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.latitude",
+      "title": "Latitude",
+      "icon": "position",
+      "glsl": "gas_giant/gas.latitude.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "gas.rolls",
+      "title": "Opposed Jet Rolls",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.rolls.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Stir",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Shear",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Roll",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.05,
+          "options": [],
+          "init": [
+            0.006
+          ]
+        },
+        {
+          "name": "Roll Size",
+          "kind": "FLOAT",
+          "min": 4.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            60.0
+          ]
+        },
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 10.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Intermittency",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Octave Ratio",
+          "kind": "FLOAT",
+          "min": 1.2,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Octave Decay",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Cap Mottle",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Profile",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "Busy",
+            "Calm",
+            "Deep",
+            "Pale"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.haze_belts",
+      "title": "Pale Haze Belts",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.haze_belts.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Calm Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ],
+      "needs": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "gas.square_cap_belts",
+      "title": "Square Cap Belts",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.square_cap_belts.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Activity",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.0022
+          ]
+        },
+        {
+          "name": "Wobble Along",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            6.5
+          ]
+        },
+        {
+          "name": "Wobble Across",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            22.0
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.02,
+          "options": [],
+          "init": [
+            0.0012
+          ]
+        },
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.storms",
+      "title": "Storm Chains",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.storms.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Storms",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Lat 1",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.585
+          ]
+        },
+        {
+          "name": "Lat 2",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.443
+          ]
+        },
+        {
+          "name": "Lat 3",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.41
+          ]
+        },
+        {
+          "name": "Lat 4",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.352
+          ]
+        },
+        {
+          "name": "Dark Chain",
+          "kind": "INT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Columns",
+          "kind": "FLOAT",
+          "min": 3.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Size",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.17
+          ]
+        },
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.wobble",
+      "title": "Streak Wobble",
+      "icon": "scatter",
+      "glsl": "gas_giant/gas.wobble.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Pole Fade",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.03,
+          "options": [],
+          "init": [
+            0.0034
+          ]
+        },
+        {
+          "name": "Along",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Across",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.stretch",
+      "title": "Stretch Vector",
+      "icon": "position",
+      "glsl": "gas_giant/gas.stretch.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Stretch X",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Stretch Y",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Stretch Z",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.flow",
+      "title": "Tangent Flow",
+      "icon": "position",
+      "glsl": "gas_giant/gas.flow.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Speed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Flow",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cap Wobble",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gas.wide_ring_belts",
+      "title": "Wide Ring Belts",
+      "icon": "gradient",
+      "glsl": "gas_giant/gas.wide_ring_belts.glsl",
+      "inputs": [
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Calm Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Wind",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Wind Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Layering",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Layer Size",
+          "kind": "FLOAT",
+          "min": 20.0,
+          "max": 400.0,
+          "options": [],
+          "init": [
+            60.0
+          ]
+        }
+      ],
+      "needs": [
+        1,
+        2
+      ]
+    }
+  ]
+}

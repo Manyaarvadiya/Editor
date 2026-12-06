@@ -1,0 +1,3518 @@
+{
+  "category": "Features",
+  "nodes": [
+    {
+      "id": "feature.blobs",
+      "title": "Blobs",
+      "icon": "scatter",
+      "glsl": "features/feature.blobs.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.branch",
+      "title": "Branch Noise",
+      "icon": "scatter",
+      "glsl": "features/feature.branch.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Weight",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": "@p2"
+        },
+        {
+          "name": "Falloff",
+          "type": "FLOAT",
+          "def": 0.62,
+          "expr": "@p3"
+        },
+        {
+          "name": "Lacunarity",
+          "type": "FLOAT",
+          "def": 2.1,
+          "expr": "@p4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Weight",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Falloff",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.62
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            2.1
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.bubbles",
+      "title": "Bubble Field",
+      "icon": "scatter",
+      "glsl": "features/feature.bubbles.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p1"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p2"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.6,
+          "expr": "@p3"
+        },
+        {
+          "name": "Ragged",
+          "type": "FLOAT",
+          "def": 0.4,
+          "expr": "@p4"
+        },
+        {
+          "name": "Threshold",
+          "type": "FLOAT",
+          "def": 0.85,
+          "expr": "@p5"
+        },
+        {
+          "name": "Softness",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Sum",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Top",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Ragged",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.85
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            330.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.cauli",
+      "title": "Cauliflower",
+      "icon": "height",
+      "glsl": "features/feature.cauli.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 14.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p1"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.28,
+          "expr": "@p2"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.55,
+          "expr": "@p3"
+        },
+        {
+          "name": "Ragged",
+          "type": "FLOAT",
+          "def": 0.35,
+          "expr": "@p4"
+        },
+        {
+          "name": "Level Step",
+          "type": "FLOAT",
+          "def": 2.4,
+          "expr": "@p5"
+        },
+        {
+          "name": "Weight 1",
+          "type": "FLOAT",
+          "def": 0.55,
+          "expr": "@p6"
+        },
+        {
+          "name": "Weight 2",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p7"
+        },
+        {
+          "name": "Weight 3",
+          "type": "FLOAT",
+          "def": 0.75,
+          "expr": "@p8"
+        },
+        {
+          "name": "Normalise",
+          "type": "FLOAT",
+          "def": 1.5,
+          "expr": "@p9"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Crack",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.28
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Ragged",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Level Step",
+          "kind": "FLOAT",
+          "min": 1.2,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            2.4
+          ]
+        },
+        {
+          "name": "Weight 1",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Weight 2",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Weight 3",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.75
+          ]
+        },
+        {
+          "name": "Normalise",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            410.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.cell_bands",
+      "title": "Cell Bands",
+      "icon": "scatter",
+      "glsl": "features/feature.cell_bands.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Bands",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cell",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Bands",
+          "kind": "INT",
+          "min": 1,
+          "max": 32,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.fragments",
+      "title": "Cell Fragments",
+      "icon": "scatter",
+      "glsl": "features/std.fragments.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cell Id",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Distance",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.cellular_cracks",
+      "title": "Cellular Cracks",
+      "icon": "scatter",
+      "glsl": "features/feature.cellular_cracks.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Crack",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cell",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.crackdepth",
+      "title": "Crack Groove",
+      "icon": "scatter",
+      "glsl": "features/std.crackdepth.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Core Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.004
+          ]
+        },
+        {
+          "name": "Edge Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": -1.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.crackmask",
+      "title": "Crack Mask",
+      "icon": "scatter",
+      "glsl": "features/std.crackmask.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crack.net",
+      "title": "Crack Network",
+      "icon": "scatter",
+      "glsl": "features/crack.net.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Depth",
+          "type": "FLOAT",
+          "def": -0.05,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Strength",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Profile",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Core Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.005
+          ]
+        },
+        {
+          "name": "Edge Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.015
+          ]
+        },
+        {
+          "name": "Mode",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [
+            "Groove",
+            "Ridge"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.ridge",
+      "title": "Crack Ridges",
+      "icon": "scatter",
+      "glsl": "features/lib.c.ridge.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Core Width",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.004
+          ]
+        },
+        {
+          "name": "Edge Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.web",
+      "title": "Crack Web",
+      "icon": "scatter",
+      "glsl": "features/lib.c.web.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cracks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Detail",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 3.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        },
+        {
+          "name": "Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.plates",
+      "title": "Cracked Plates",
+      "icon": "scatter",
+      "glsl": "features/lib.c.plates.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Tone",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cracks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Levels",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.crater",
+      "title": "Crater Stamp",
+      "icon": "height",
+      "glsl": "features/feature.crater.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.14,
+          "expr": "@p1"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.36,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.075,
+          "expr": "@p3"
+        },
+        {
+          "name": "Floor Low",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p5"
+        },
+        {
+          "name": "Floor Range",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p6"
+        },
+        {
+          "name": "Floor Slope",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": "@p7"
+        },
+        {
+          "name": "Rim Height",
+          "type": "FLOAT",
+          "def": 2.2,
+          "expr": "@p8"
+        },
+        {
+          "name": "Rim Chance",
+          "type": "FLOAT",
+          "def": 0.85,
+          "expr": "@p9"
+        },
+        {
+          "name": "Rim Width",
+          "type": "FLOAT",
+          "def": 1.2,
+          "expr": "@p10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.14
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.36
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.075
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            750.0
+          ]
+        },
+        {
+          "name": "Floor Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Floor Range",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Floor Slope",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Rim Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.2
+          ]
+        },
+        {
+          "name": "Rim Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.85
+          ]
+        },
+        {
+          "name": "Rim Width",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.craze",
+      "title": "Crazing",
+      "icon": "scatter",
+      "glsl": "features/lib.c.craze.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cracks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Fine Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            30.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.012
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.curve",
+      "title": "Curve Map",
+      "icon": "gradient",
+      "glsl": "features/feature.curve.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "In 0",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "In 1",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "In 2",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "In 3",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "In 4",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "In 5",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "In 6",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "In 7",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "In 8",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "In 9",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "In 10",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "In 11",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            11.0
+          ]
+        },
+        {
+          "name": "In 12",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Out 0",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Out 1",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Out 2",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Out 3",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Out 4",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Out 5",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Out 6",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Out 7",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            7.0
+          ]
+        },
+        {
+          "name": "Out 8",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Out 9",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            9.0
+          ]
+        },
+        {
+          "name": "Out 10",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Out 11",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            11.0
+          ]
+        },
+        {
+          "name": "Out 12",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.warp",
+      "title": "Domain Warp",
+      "icon": "position",
+      "glsl": "features/feature.warp.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 1.25,
+          "expr": "@p0"
+        },
+        {
+          "name": "Amount",
+          "type": "FLOAT",
+          "def": 0.6,
+          "expr": "@p1"
+        },
+        {
+          "name": "Gain",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Offset",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Warped",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            1.25
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Gain",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.dome",
+      "title": "Dome Stamp",
+      "icon": "height",
+      "glsl": "features/feature.dome.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 1.1,
+          "expr": "@p0"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.2,
+          "expr": "@p1"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.34,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.13,
+          "expr": "@p3"
+        },
+        {
+          "name": "Lift",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p5"
+        },
+        {
+          "name": "Moat",
+          "type": "FLOAT",
+          "def": 1.3,
+          "expr": "@p6"
+        },
+        {
+          "name": "Rim",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p7"
+        },
+        {
+          "name": "Summit Size",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p8"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            1.1
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.34
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.13
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            700.0
+          ]
+        },
+        {
+          "name": "Lift",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Moat",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.3
+          ]
+        },
+        {
+          "name": "Rim",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Summit Size",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.shatter",
+      "title": "Edge Shatter",
+      "icon": "scatter",
+      "glsl": "features/std.shatter.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Fragments",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cut",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Band",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        },
+        {
+          "name": "Fragment Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            40.0
+          ]
+        },
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.fault",
+      "title": "Fault Lines",
+      "icon": "scatter",
+      "glsl": "features/lib.c.fault.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cracks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Stretch",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.3,
+          "options": [],
+          "init": [
+            0.01
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.fracture",
+      "title": "Fracture Lines",
+      "icon": "scatter",
+      "glsl": "features/std.fracture.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Lines",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cell Id",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Line Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.impact",
+      "title": "Impact Stamp",
+      "icon": "height",
+      "glsl": "features/feature.impact.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.14,
+          "expr": "@p1"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.36,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.16,
+          "expr": "@p3"
+        },
+        {
+          "name": "Floor Low",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p5"
+        },
+        {
+          "name": "Floor Range",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p6"
+        },
+        {
+          "name": "Floor Slope",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": "@p7"
+        },
+        {
+          "name": "Rim Height",
+          "type": "FLOAT",
+          "def": 2.4,
+          "expr": "@p8"
+        },
+        {
+          "name": "Rim Chance",
+          "type": "FLOAT",
+          "def": 0.9,
+          "expr": "@p9"
+        },
+        {
+          "name": "Rim Width",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p10"
+        },
+        {
+          "name": "Rim Break",
+          "type": "FLOAT",
+          "def": 0.3,
+          "expr": "@p11"
+        },
+        {
+          "name": "Dot Depth",
+          "type": "FLOAT",
+          "def": 1.2,
+          "expr": "@p12"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.14
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.36
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.16
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            750.0
+          ]
+        },
+        {
+          "name": "Floor Low",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Floor Range",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Floor Slope",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Rim Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.4
+          ]
+        },
+        {
+          "name": "Rim Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Rim Width",
+          "kind": "FLOAT",
+          "min": 0.3,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Rim Break",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Dot Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.mud",
+      "title": "Mud Cracks",
+      "icon": "scatter",
+      "glsl": "features/lib.c.mud.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cracks",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            10.0
+          ]
+        },
+        {
+          "name": "Randomness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.02
+          ]
+        },
+        {
+          "name": "Dome",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.pit",
+      "title": "Pit Stamp",
+      "icon": "height",
+      "glsl": "features/feature.pit.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 8.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Min Radius",
+          "type": "FLOAT",
+          "def": 0.16,
+          "expr": "@p1"
+        },
+        {
+          "name": "Max Radius",
+          "type": "FLOAT",
+          "def": 0.42,
+          "expr": "@p2"
+        },
+        {
+          "name": "Density",
+          "type": "FLOAT",
+          "def": 0.16,
+          "expr": "@p3"
+        },
+        {
+          "name": "Pit Depth",
+          "type": "FLOAT",
+          "def": 1.5,
+          "expr": "@p5"
+        },
+        {
+          "name": "Pit Range",
+          "type": "FLOAT",
+          "def": 2.5,
+          "expr": "@p6"
+        },
+        {
+          "name": "Hill Height",
+          "type": "FLOAT",
+          "def": 1.3,
+          "expr": "@p7"
+        },
+        {
+          "name": "Hill Moat",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p8"
+        },
+        {
+          "name": "Pit Chance",
+          "type": "FLOAT",
+          "def": 0.55,
+          "expr": "@p9"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Min Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.16
+          ]
+        },
+        {
+          "name": "Max Radius",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.42
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.16
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            790.0
+          ]
+        },
+        {
+          "name": "Pit Depth",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Pit Range",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.5
+          ]
+        },
+        {
+          "name": "Hill Height",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.3
+          ]
+        },
+        {
+          "name": "Hill Moat",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Pit Chance",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.region",
+      "title": "Region Mask",
+      "icon": "scatter",
+      "glsl": "features/feature.region.glsl",
+      "inputs": [
+        {
+          "name": "Field",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Threshold",
+          "type": "FLOAT",
+          "def": 0.3655,
+          "expr": "@p0"
+        },
+        {
+          "name": "Spread",
+          "type": "FLOAT",
+          "def": 0.2362,
+          "expr": "@p1"
+        },
+        {
+          "name": "Edge Amount",
+          "type": "FLOAT",
+          "def": 0.36,
+          "expr": "@p2"
+        },
+        {
+          "name": "Patch Soft",
+          "type": "FLOAT",
+          "def": 0.16,
+          "expr": "@p3"
+        },
+        {
+          "name": "Core Soft",
+          "type": "FLOAT",
+          "def": 0.55,
+          "expr": "@p4"
+        },
+        {
+          "name": "Ramp Width",
+          "type": "FLOAT",
+          "def": 2.4,
+          "expr": "@p5"
+        },
+        {
+          "name": "Deep Width",
+          "type": "FLOAT",
+          "def": 1.4,
+          "expr": "@p6"
+        },
+        {
+          "name": "Deep Offset",
+          "type": "FLOAT",
+          "def": 0.35,
+          "expr": "@p7"
+        },
+        {
+          "name": "Deep Gain",
+          "type": "FLOAT",
+          "def": 0.8,
+          "expr": "@p8"
+        },
+        {
+          "name": "Skirt Offset",
+          "type": "FLOAT",
+          "def": 0.62,
+          "expr": "@p9"
+        },
+        {
+          "name": "Skirt Width",
+          "type": "FLOAT",
+          "def": 0.42,
+          "expr": "@p10"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Patch",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Core",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Ramp",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Deep",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Skirt",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": -2.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3655
+          ]
+        },
+        {
+          "name": "Spread",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.2362
+          ]
+        },
+        {
+          "name": "Edge Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.36
+          ]
+        },
+        {
+          "name": "Patch Soft",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.16
+          ]
+        },
+        {
+          "name": "Core Soft",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Ramp Width",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.4
+          ]
+        },
+        {
+          "name": "Deep Width",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.4
+          ]
+        },
+        {
+          "name": "Deep Offset",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Deep Gain",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Skirt Offset",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.62
+          ]
+        },
+        {
+          "name": "Skirt Width",
+          "kind": "FLOAT",
+          "min": 0.02,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.ridge",
+      "title": "Ridge Lines",
+      "icon": "scatter",
+      "glsl": "features/feature.ridge.glsl",
+      "inputs": [
+        {
+          "name": "Field",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 0.1,
+          "expr": "@p0"
+        },
+        {
+          "name": "Power",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": "@p1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Line",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Power",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.scatter_points",
+      "title": "Scatter Points",
+      "icon": "scatter",
+      "glsl": "features/feature.scatter_points.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Distance",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 256,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.c.shatterfade",
+      "title": "Shatter Fade",
+      "icon": "scatter",
+      "glsl": "features/lib.c.shatterfade.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            30.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Edge",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.steps",
+      "title": "Soft Steps",
+      "icon": "image",
+      "glsl": "features/feature.steps.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Softness",
+          "type": "FLOAT",
+          "def": 0.25,
+          "expr": "@p1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Index",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Soft",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Palette",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            12.0
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.strands",
+      "title": "Strands",
+      "icon": "scatter",
+      "glsl": "features/feature.strands.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Frequency",
+          "type": "FLOAT",
+          "def": 3.0,
+          "expr": "@p0"
+        },
+        {
+          "name": "Warp",
+          "type": "FLOAT",
+          "def": 0.35,
+          "expr": "@p1"
+        },
+        {
+          "name": "Warp Frequency",
+          "type": "FLOAT",
+          "def": 1.5,
+          "expr": "@p2"
+        },
+        {
+          "name": "Width",
+          "type": "FLOAT",
+          "def": 0.008,
+          "expr": "@p3"
+        },
+        {
+          "name": "Fray",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": "@p4"
+        },
+        {
+          "name": "Fray Frequency",
+          "type": "FLOAT",
+          "def": 40.0,
+          "expr": "@p5"
+        },
+        {
+          "name": "Cross Frequency",
+          "type": "FLOAT",
+          "def": 2.3,
+          "expr": "@p6"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Core",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Halo",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Line",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Frequency",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.35
+          ]
+        },
+        {
+          "name": "Warp Frequency",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32.0,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.0005,
+          "max": 0.2,
+          "options": [],
+          "init": [
+            0.008
+          ]
+        },
+        {
+          "name": "Fray",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Fray Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 200.0,
+          "options": [],
+          "init": [
+            40.0
+          ]
+        },
+        {
+          "name": "Cross Frequency",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            2.3
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed Offset",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feature.veins",
+      "title": "Veins",
+      "icon": "scatter",
+      "glsl": "features/feature.veins.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Veins",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 128,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.06
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

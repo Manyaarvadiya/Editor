@@ -1,0 +1,1195 @@
+{
+  "category": "Vector",
+  "nodes": [
+    {
+      "id": "geo.angular_distance",
+      "title": "Angular Distance",
+      "icon": "position",
+      "glsl": "vector/geo.angular_distance.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Distance",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Longitude",
+          "kind": "FLOAT",
+          "min": -180,
+          "max": 180,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Latitude",
+          "kind": "FLOAT",
+          "min": -90,
+          "max": 90,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.axis",
+      "title": "Axis Gradient",
+      "icon": "position",
+      "glsl": "vector/extra.axis.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Axis",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Tilt",
+          "kind": "FLOAT",
+          "min": -90.0,
+          "max": 90.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Power",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 6.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Mirror",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [
+            "Off",
+            "On"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo.twist_axis",
+      "title": "Axis Twist",
+      "icon": "position",
+      "glsl": "vector/geo.twist_axis.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": -16,
+          "max": 16,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.warp",
+      "title": "Cell Warp",
+      "icon": "scatter",
+      "glsl": "vector/std.warp.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 256.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector.combine",
+      "title": "Combine XYZ",
+      "icon": "cube",
+      "glsl": "vector/vector.combine.glsl",
+      "inputs": [
+        {
+          "name": "X",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Y",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Z",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "geo.cube_face",
+      "title": "Cube Face",
+      "icon": "position",
+      "glsl": "vector/geo.cube_face.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Face",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "U",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "V",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "extra.hemisphere",
+      "title": "Hemispheres",
+      "icon": "position",
+      "glsl": "vector/extra.hemisphere.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "North",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "East",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Front",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Blend",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo.sphere_lonlat",
+      "title": "Longitude Latitude",
+      "icon": "position",
+      "glsl": "vector/geo.sphere_lonlat.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Longitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Latitude",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "geo.mirror_axis",
+      "title": "Mirror Axis",
+      "icon": "position",
+      "glsl": "vector/geo.mirror_axis.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Axis",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 2,
+          "options": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.mirror",
+      "title": "Mirror Vector",
+      "icon": "position",
+      "glsl": "vector/lib.v.mirror.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Axis",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.offset",
+      "title": "Offset Vector",
+      "icon": "position",
+      "glsl": "vector/lib.v.offset.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "X",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Y",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Z",
+          "kind": "FLOAT",
+          "min": -4.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo.pole_distance",
+      "title": "Pole Distance",
+      "icon": "position",
+      "glsl": "vector/geo.pole_distance.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Axis",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 2,
+          "options": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.ring",
+      "title": "Ring Mask",
+      "icon": "position",
+      "glsl": "vector/extra.ring.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Longitude",
+          "kind": "FLOAT",
+          "min": -180.0,
+          "max": 180.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Latitude",
+          "kind": "FLOAT",
+          "min": -90.0,
+          "max": 90.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 3.1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Thickness",
+          "kind": "FLOAT",
+          "min": 0.002,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.rotate",
+      "title": "Rotate",
+      "icon": "position",
+      "glsl": "vector/lib.v.rotate.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Angle",
+          "kind": "FLOAT",
+          "min": -360.0,
+          "max": 360.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Axis",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 2,
+          "options": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "std.scalevec",
+      "title": "Scale Vector",
+      "icon": "scatter",
+      "glsl": "vector/std.scalevec.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 512.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Offset X",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Offset Y",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Offset Z",
+          "kind": "FLOAT",
+          "min": -64.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vector.separate",
+      "title": "Separate XYZ",
+      "icon": "cube",
+      "glsl": "vector/vector.separate.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "X",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Y",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Z",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "lib.v.perlinwarp",
+      "title": "Smooth Warp",
+      "icon": "position",
+      "glsl": "vector/lib.v.perlinwarp.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        },
+        {
+          "name": "Seed",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geo.polar_warp",
+      "title": "Spherical Coordinates",
+      "icon": "position",
+      "glsl": "vector/geo.polar_warp.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Radius",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Azimuth",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Polar",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "geo.spiral",
+      "title": "Spiral",
+      "icon": "position",
+      "glsl": "vector/geo.spiral.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Arms",
+          "kind": "INT",
+          "min": 1,
+          "max": 16,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Tightness",
+          "kind": "FLOAT",
+          "min": -8,
+          "max": 8,
+          "options": [],
+          "init": [
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.split",
+      "title": "Split Vector",
+      "icon": "position",
+      "glsl": "vector/lib.v.split.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "X",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Y",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Z",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "extra.spot",
+      "title": "Spot Mask",
+      "icon": "position",
+      "glsl": "vector/extra.spot.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Distance",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Longitude",
+          "kind": "FLOAT",
+          "min": -180.0,
+          "max": 180.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Latitude",
+          "kind": "FLOAT",
+          "min": -90.0,
+          "max": 90.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Radius",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 3.1,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.15
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.stretch",
+      "title": "Stretch Vector",
+      "icon": "position",
+      "glsl": "vector/lib.v.stretch.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "X",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Y",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Z",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra.stripes",
+      "title": "Stripes",
+      "icon": "position",
+      "glsl": "vector/extra.stripes.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "Warp",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Axis",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [
+            "X",
+            "Y",
+            "Z"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Count",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 128.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Warp Strength",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 2.0,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Sharpness",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.twist",
+      "title": "Twist Vector",
+      "icon": "position",
+      "glsl": "vector/lib.v.twist.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": -8.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.v.len",
+      "title": "Vector Length",
+      "icon": "position",
+      "glsl": "vector/lib.v.len.glsl",
+      "inputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "(p + vec3(1.0)) * 0.5"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Length",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "vector.math",
+      "title": "Vector Math",
+      "icon": "position",
+      "glsl": "vector/vector.math.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "B",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Factor",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Operation",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [
+            "Add",
+            "Subtract",
+            "Multiply",
+            "Add Scaled",
+            "Scale"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

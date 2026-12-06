@@ -1,0 +1,34 @@
+vec3 P0 = {i0};
+float t = {i1};
+float sc = {i2};
+for (int n = 0; n < 27; n++) {
+    vec3 q = P0 * sc;
+    ivec3 cell = ivec3(floor(q)) + ivec3(n % 3 - 1, (n / 3) % 3 - 1, n / 9 - 1);
+    int sl = {p4};
+    if (hashCell(cell, sl) >= {i5}) continue;
+    vec3 ctr = vec3(cell) + vec3(hashCell(cell, sl + 1), hashCell(cell, sl + 2), hashCell(cell, sl + 3));
+    float r = {i3} + ({i4} - {i3}) * hashCell(cell, sl + 4);
+    vec3 dv = q - ctr;
+    float ang = atan(dv.y, dv.x);
+    float h5 = hashCell(cell, sl + 5);
+    float h7 = hashCell(cell, sl + 7);
+    float rough = 0.10 * sin(hashCell(cell, sl + 6) * 40.0 + ang * 3.0) + 0.07 * sin(hashCell(cell, sl + 8) * 30.0 + ang * 5.0) + 0.05 * sin(hashCell(cell, sl + 9) * 20.0 + ang * 9.0);
+    float kpx = 256.0 / sc;
+    float rp = r * kpx;
+    float dp = length(dv) * (1.0 + rough) * kpx;
+    if (dp >= rp * 1.5 + 12.0) continue;
+    float ringvar = 0.55 + 0.45 * sin(ang * 4.0 + hashCell(cell, sl + 10) * 6.28);
+    float tn = t;
+    float w = smoothUnit((rp - dp) / max(1.8, 0.10 * rp));
+float rr = clamp(dp / max(rp, 0.000001), 0.0, 1.0);
+float flr = {i6} + {i7} * h5 + {i8} * rr * rr;
+float a = (dp - rp - 0.8) / {i11};
+float brk = smoothUnit((sin(ang * 2.0 + hashCell(cell, sl + 11) * 6.28) + 1.0 - 2.0 * {i12}) * 2.0);
+float dd = dp / (0.12 * rp + 1.2);
+tn -= w * max(tn - flr, 0.0);
+tn += (h7 < {i10} ? 1.0 : 0.0) * {i9} * ringvar * brk * exp(-a * a);
+tn -= {i13} * exp(-dd * dd) * w;
+
+    t = tn;
+}
+{o0} = t;

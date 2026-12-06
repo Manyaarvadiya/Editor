@@ -1,0 +1,12 @@
+float tier[16] = float[16]({p4}, {p5}, {p6}, {p7}, {p8}, {p9}, {p10}, {p11}, {p12}, {p13}, {p14}, {p15}, {p16}, {p17}, {p18}, {p19});
+float peak[16] = float[16]({p20}, {p21}, {p22}, {p23}, {p24}, {p25}, {p26}, {p27}, {p28}, {p29}, {p30}, {p31}, {p32}, {p33}, {p34}, {p35});
+int idx = clamp(int(floor({i0} + 0.5)), 0, 15);
+float land = idx >= {p0} ? 1.0 : 0.0;
+float d = clamp({i3}, 0.0, 1.0);
+float cut = float({p3});
+float steps = cut > 0.5 ? (floor(d * cut) + smoothstep(0.55, 1.0, fract(d * cut))) / cut : d;
+float hill = clamp({i2}, 0.0, 1.0);
+float region = clamp({i4}, 0.0, 1.0);
+float rise = {p1} + {p2} * region * smoothstep(0.0, 1.0, clamp({i1}, 0.0, 1.0));
+{o0} = land * (rise + tier[idx] + peak[idx] * hill * steps);
+{o1} = land * (peak[idx] > 0.0 ? hill : 0.0);

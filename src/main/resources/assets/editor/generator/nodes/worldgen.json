@@ -1,0 +1,1075 @@
+{
+  "category": "World Gen",
+  "nodes": [
+    {
+      "id": "world.biome_class",
+      "title": "Biome Classifier",
+      "icon": "scatter",
+      "glsl": "worldgen/world.biome_class.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        },
+        {
+          "name": "Moisture",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Biome",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Mountain Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.85
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.night_lights",
+      "title": "City Lights",
+      "icon": "scatter",
+      "glsl": "worldgen/world.night_lights.glsl",
+      "inputs": [
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Lights",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 512,
+          "options": [],
+          "init": [
+            40.0
+          ]
+        },
+        {
+          "name": "Cluster Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Cluster Threshold",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.55
+          ]
+        },
+        {
+          "name": "Brightness",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.cloud_cover",
+      "title": "Cloud Cover",
+      "icon": "scatter",
+      "glsl": "worldgen/world.cloud_cover.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Cloud",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32,
+          "options": [],
+          "init": [
+            2.5
+          ]
+        },
+        {
+          "name": "Coverage",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 0.6,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Band Strength",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.continental_shelf",
+      "title": "Continental Shelf",
+      "icon": "scatter",
+      "glsl": "worldgen/world.continental_shelf.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Shelf",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Shelf Width",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 0.4,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Shelf Depth",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.lakes",
+      "title": "Lakes",
+      "icon": "scatter",
+      "glsl": "worldgen/world.lakes.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Lake",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.6
+          ]
+        },
+        {
+          "name": "Max Height",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.65
+          ]
+        },
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.moisture",
+      "title": "Moisture",
+      "icon": "scatter",
+      "glsl": "worldgen/world.moisture.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Moisture",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32,
+          "options": [],
+          "init": [
+            2.5
+          ]
+        },
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Coast Boost",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 8,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.mountain_belts",
+      "title": "Mountain Belts",
+      "icon": "scatter",
+      "glsl": "worldgen/world.mountain_belts.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Boundary",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Mountains",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.5,
+          "max": 128,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Strength",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            6.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.rivers",
+      "title": "Rivers",
+      "icon": "scatter",
+      "glsl": "worldgen/world.rivers.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "River",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Width",
+          "kind": "FLOAT",
+          "min": 0.002,
+          "max": 0.3,
+          "options": [],
+          "init": [
+            0.03
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Carve",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.05
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.strata",
+      "title": "Rock Strata",
+      "icon": "scatter",
+      "glsl": "worldgen/world.strata.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Strata",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Layer",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Layers",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 128,
+          "options": [],
+          "init": [
+            14.0
+          ]
+        },
+        {
+          "name": "Warp",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.hills",
+      "title": "Rolling Hills",
+      "icon": "scatter",
+      "glsl": "worldgen/world.hills.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 64,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Smoothing",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.snow_line",
+      "title": "Snow Line",
+      "icon": "scatter",
+      "glsl": "worldgen/world.snow_line.glsl",
+      "inputs": [
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Snow",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Snow Temperature",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Min Height",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.plates",
+      "title": "Tectonic Plates",
+      "icon": "scatter",
+      "glsl": "worldgen/world.plates.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Plate Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Boundary",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Plate Id",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.2,
+          "max": 32,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Land Ratio",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.4
+          ]
+        },
+        {
+          "name": "Boundary Width",
+          "kind": "FLOAT",
+          "min": 0.005,
+          "max": 0.6,
+          "options": [],
+          "init": [
+            0.12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.temperature",
+      "title": "Temperature",
+      "icon": "scatter",
+      "glsl": "worldgen/world.temperature.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "Height",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Temperature",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Equator",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Pole",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Lapse Rate",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 3,
+          "options": [],
+          "init": [
+            0.8
+          ]
+        },
+        {
+          "name": "Sea Level",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Noise",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 32,
+          "options": [],
+          "init": [
+            3.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "world.water_specular",
+      "title": "Water Specular",
+      "icon": "scatter",
+      "glsl": "worldgen/world.water_specular.glsl",
+      "inputs": [
+        {
+          "name": "Land",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Specular",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Water",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.85
+          ]
+        },
+        {
+          "name": "Land",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+vec3 q = {i1} * {p0};
+float[5] x = float[5](q.x, q.y, q.z, 0.0, 0.0);
+float dots = 1.0 - smoothstep(0.04, 0.22, nzWorley(x, 3, {p4}, 1.0, 0));
+vec3 k = {i1} * {p1};
+float[5] y = float[5](k.x, k.y, k.z, 0.0, 0.0);
+float cluster = smoothstep({p2}, {p2} + 0.2, nzFractal(y, 3, 1, 1, 4, 2.0, 0.5, {p4} + 9, 1.0));
+float l = dots * cluster * step(0.5, {i0}) * {p3};
+{o0} = l;
+{o1} = vec4(vec3(1.0, 0.78, 0.45) * l, 1.0);

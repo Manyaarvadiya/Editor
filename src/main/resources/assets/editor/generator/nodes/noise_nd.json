@@ -1,0 +1,844 @@
+{
+  "category": "Noise ND",
+  "nodes": [
+    {
+      "id": "noise.nd1",
+      "title": "Noise 1D",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.nd1.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "X",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": "p.x"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.nd2",
+      "title": "Noise 2D",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.nd2.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.nd3",
+      "title": "Noise 3D",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.nd3.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.nd4",
+      "title": "Noise 4D",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.nd4.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "W",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.nd5",
+      "title": "Noise 5D",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.nd5.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        },
+        {
+          "name": "W",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "V",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.vector3",
+      "title": "Vector Noise",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.vector3.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Vector",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Kind",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5.0,
+          "options": [
+            "Value",
+            "Gradient",
+            "Simplex",
+            "Worley F1",
+            "Worley F2",
+            "Worley F2-F1"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.curl",
+      "title": "Curl Noise",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.curl.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 2.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Flow",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Fractal",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 3,
+          "options": [
+            "None",
+            "fBm",
+            "Ridged",
+            "Billow"
+          ],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.warp_vector",
+      "title": "Noise Warp",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.warp_vector.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.01,
+          "max": 64,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 2,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 10,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.white",
+      "title": "White Noise",
+      "icon": "scatter",
+      "glsl": "noise_nd/noise.white.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        },
+        {
+          "name": "W",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cells",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 1024,
+          "options": [],
+          "init": [
+            64.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

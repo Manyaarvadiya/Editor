@@ -1,0 +1,12 @@
+vec3 np = {i0} * {p0}; float nw = {i1} * 100.0;
+float n = clamp(blFbm4(np, nw, {p1}, {p2}, 2.0), 0.0, 1.0);
+int shape = int({p3});
+float r = n;
+if (shape == 1) r = abs(2.0 * n - 1.0);
+else if (shape == 2) r = 1.0 - abs(2.0 * n - 1.0);
+else if (shape == 3) r = pow(abs(2.0 * n - 1.0), {p4});
+else if (shape == 4) r = pow(1.0 - abs(2.0 * n - 1.0), {p4});
+else if (shape == 5) r = 0.5 + 0.5 * sin(np.x / max({p0}, 0.001) * {p4} * 6.2831853 + n * {p5} * 6.2831853);
+else if (shape == 6) r = 0.5 + 0.5 * sin((np.x / max({p0}, 0.001) * {p4} + n * {p5}) * 6.2831853);
+else if (shape == 7) r = fract(n * {p4});
+{o0} = r;

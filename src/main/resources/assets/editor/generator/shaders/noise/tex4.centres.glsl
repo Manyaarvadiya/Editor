@@ -1,0 +1,10 @@
+float w = ({p0} + {i1} * 100.0) * {p1};
+vec3 ctr;
+vec4 c = blCentre4({i0} * {p1}, w, {p2}, ctr);
+float line = 1.0 - smoothstep({p3}, {p3} + {p4}, c.x);
+{o0} = ctr / {p1};
+{o1} = 1.0 - line;
+{o2} = line;
+{o3} = c.x;
+{o4} = c.y;
+{o5} = c.z;

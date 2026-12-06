@@ -1,0 +1,1178 @@
+{
+  "category": "Color",
+  "nodes": [
+    {
+      "id": "color.value",
+      "title": "Color",
+      "icon": "color",
+      "glsl": "color/color.value.glsl",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Color",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.bands",
+      "title": "Color Bands",
+      "icon": "gradient",
+      "glsl": "color/color.bands.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Band",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Count",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 8.0,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Cut 1",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.25
+          ]
+        },
+        {
+          "name": "Cut 2",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Cut 3",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.75
+          ]
+        },
+        {
+          "name": "Cut 4",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.85
+          ]
+        },
+        {
+          "name": "Cut 5",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.9
+          ]
+        },
+        {
+          "name": "Cut 6",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.95
+          ]
+        },
+        {
+          "name": "Cut 7",
+          "kind": "FLOAT",
+          "min": -1000.0,
+          "max": 1000.0,
+          "options": [],
+          "init": [
+            0.98
+          ]
+        },
+        {
+          "name": "Color 1",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05,
+            0.1,
+            0.3,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 2",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.1,
+            0.3,
+            0.6,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 3",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3,
+            0.6,
+            0.8,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 4",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.9,
+            0.9,
+            0.7,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 5",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.4,
+            0.7,
+            0.3,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 6",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.3,
+            0.5,
+            0.2,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 7",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        },
+        {
+          "name": "Color 8",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.k.contrast",
+      "title": "Color Contrast",
+      "icon": "color",
+      "glsl": "color/lib.k.contrast.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Contrast",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            1.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.ramp",
+      "title": "Color Ramp",
+      "icon": "gradient",
+      "glsl": "color/color.ramp.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Gradient",
+          "kind": "GRADIENT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05,
+            0.05,
+            0.08,
+            1.0,
+            0.95,
+            0.85,
+            0.7,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.k.luma",
+      "title": "Color To Value",
+      "icon": "color",
+      "glsl": "color/lib.k.luma.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "lib.k.gray",
+      "title": "Grey To Color",
+      "icon": "color",
+      "glsl": "color/lib.k.gray.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "lib.k.invert",
+      "title": "Invert Color",
+      "icon": "color",
+      "glsl": "color/lib.k.invert.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "color.mix",
+      "title": "Mix",
+      "icon": "color",
+      "glsl": "color/color.mix.glsl",
+      "inputs": [
+        {
+          "name": "A",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "B",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Factor",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Blend",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [
+            "Mix",
+            "Add",
+            "Multiply",
+            "Screen"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.normalise",
+      "title": "Normalise Colors",
+      "icon": "color",
+      "glsl": "color/color.normalise.glsl",
+      "inputs": [
+        {
+          "name": "Index",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Count",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 64.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "First",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05,
+            0.05,
+            0.08,
+            1.0
+          ]
+        },
+        {
+          "name": "Last",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.95,
+            0.85,
+            0.7,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.index",
+      "title": "Palette Index",
+      "icon": "image",
+      "glsl": "color/color.index.glsl",
+      "inputs": [
+        {
+          "name": "Index",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Palette",
+          "kind": "PALETTE",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.33333334,
+            0.33333334,
+            0.33333334,
+            1.0,
+            0.6666667,
+            0.6666667,
+            0.6666667,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.palette",
+      "title": "Palette Map",
+      "icon": "image",
+      "glsl": "color/color.palette.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Palette",
+          "kind": "PALETTE",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            4.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.33333334,
+            0.33333334,
+            0.33333334,
+            1.0,
+            0.6666667,
+            0.6666667,
+            0.6666667,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "color.posterize",
+      "title": "Posterize Palette",
+      "icon": "image",
+      "glsl": "color/color.posterize.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Steps",
+          "kind": "INT",
+          "min": 2.0,
+          "max": 16.0,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Gradient",
+          "kind": "GRADIENT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.05,
+            0.05,
+            0.08,
+            1.0,
+            0.95,
+            0.85,
+            0.7,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lib.k.tint",
+      "title": "Tint",
+      "icon": "color",
+      "glsl": "color/lib.k.tint.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Amount",
+          "type": "FLOAT",
+          "def": 0.5,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Tint",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0,
+            0.7,
+            0.4,
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

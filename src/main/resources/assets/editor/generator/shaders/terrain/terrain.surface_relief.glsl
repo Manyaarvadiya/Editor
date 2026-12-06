@@ -1,0 +1,9 @@
+float calm = 1.0 - 0.5 * clamp({i2}, 0.0, 1.0);
+float h = {i1};
+h += {i4} * fbmS({i0}, {i3}, 3, 0.5, ({p7} + int({i12})) + 501);
+h += {i6} * fbmS({i0}, {i5}, 3, 0.5, ({p7} + int({i12})) + 502) * calm;
+h += {i8} * fbmS({i0}, {i7}, 2, 0.5, ({p7} + int({i12})) + 503);
+float hn = fbmS({i0}, {i10}, 2, 0.5, ({p7} + int({i12})) + 504);
+h += {i11} * max(hn, 0.0) * max(hn, 0.0) * 4.0 * calm;
+h -= {i9} * smoothstep(0.0, 1.0, {i2});
+{o0} = h;

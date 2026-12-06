@@ -1,0 +1,651 @@
+{
+  "category": "Stylise",
+  "nodes": [
+    {
+      "id": "style.temperature",
+      "title": "Color Temperature",
+      "icon": "color",
+      "glsl": "stylise/style.temperature.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Warmth",
+          "kind": "FLOAT",
+          "min": -1,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Tint",
+          "kind": "FLOAT",
+          "min": -1,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.variation",
+      "title": "Color Variation",
+      "icon": "color",
+      "glsl": "stylise/style.variation.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 256,
+          "options": [],
+          "init": [
+            8.0
+          ]
+        },
+        {
+          "name": "Hue Variation",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 0.5,
+          "options": [],
+          "init": [
+            0.03
+          ]
+        },
+        {
+          "name": "Saturation Variation",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Value Variation",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.1
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.dither",
+      "title": "Dither",
+      "icon": "color",
+      "glsl": "stylise/style.dither.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Cells",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 2048,
+          "options": [],
+          "init": [
+            128.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.emboss",
+      "title": "Emboss",
+      "icon": "color",
+      "glsl": "stylise/style.emboss.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Gain",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4096,
+          "options": [],
+          "init": [
+            128.0
+          ]
+        },
+        {
+          "name": "Angle",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 6.2832,
+          "options": [],
+          "init": [
+            0.785
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.grain",
+      "title": "Grain",
+      "icon": "color",
+      "glsl": "stylise/style.grain.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.08
+          ]
+        },
+        {
+          "name": "Cells",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4096,
+          "options": [],
+          "init": [
+            512.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.halftone",
+      "title": "Halftone Dots",
+      "icon": "color",
+      "glsl": "stylise/style.halftone.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Dots",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 512,
+          "options": [],
+          "init": [
+            48.0
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 0.3,
+          "options": [],
+          "init": [
+            0.04
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.hsv",
+      "title": "HSV Adjust",
+      "icon": "color",
+      "glsl": "stylise/style.hsv.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Mask",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Hue Shift",
+          "kind": "FLOAT",
+          "min": -1,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Saturation",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Value",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.blend_modes",
+      "title": "Layer Blend",
+      "icon": "color",
+      "glsl": "stylise/style.blend_modes.glsl",
+      "inputs": [
+        {
+          "name": "Base",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Layer",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Factor",
+          "type": "FLOAT",
+          "def": 1.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Mode",
+          "kind": "ENUM",
+          "min": 0,
+          "max": 5,
+          "options": [
+            "Overlay",
+            "Soft Light",
+            "Color Dodge",
+            "Color Burn",
+            "Difference",
+            "Hard Light"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.noise_tint",
+      "title": "Noise Tint",
+      "icon": "color",
+      "glsl": "stylise/style.noise_tint.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Scale",
+          "kind": "FLOAT",
+          "min": 0.1,
+          "max": 256,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Amount",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.3
+          ]
+        },
+        {
+          "name": "Tint",
+          "kind": "COLOR",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.6,
+            0.5,
+            0.4,
+            1.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1,
+          "max": 8,
+          "options": [],
+          "init": [
+            4.0
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0,
+          "max": 999999,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.outline",
+      "title": "Outline",
+      "icon": "color",
+      "glsl": "stylise/style.outline.glsl",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Edge",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Gain",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 4096,
+          "options": [],
+          "init": [
+            256.0
+          ]
+        },
+        {
+          "name": "Threshold",
+          "kind": "FLOAT",
+          "min": 0,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        },
+        {
+          "name": "Softness",
+          "kind": "FLOAT",
+          "min": 0.001,
+          "max": 1,
+          "options": [],
+          "init": [
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.pixelate",
+      "title": "Pixelate Position",
+      "icon": "position",
+      "glsl": "stylise/style.pixelate.glsl",
+      "inputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Resolution",
+          "kind": "FLOAT",
+          "min": 1,
+          "max": 4096,
+          "options": [],
+          "init": [
+            64.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "style.posterize_color",
+      "title": "Posterize Color",
+      "icon": "color",
+      "glsl": "stylise/style.posterize_color.glsl",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Levels",
+          "kind": "INT",
+          "min": 2,
+          "max": 32,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        }
+      ]
+    }
+  ]
+}

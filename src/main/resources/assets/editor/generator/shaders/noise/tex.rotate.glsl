@@ -1,0 +1,10 @@
+float cx = cos({i1});
+float sx = sin({i1});
+float cy = cos({i2});
+float sy = sin({i2});
+float cz = cos({i3});
+float sz = sin({i3});
+mat3 rx = mat3(1.0, 0.0, 0.0, 0.0, cx, sx, 0.0, -sx, cx);
+mat3 ry = mat3(cy, 0.0, -sy, 0.0, 1.0, 0.0, sy, 0.0, cy);
+mat3 rz = mat3(cz, sz, 0.0, -sz, cz, 0.0, 0.0, 0.0, 1.0);
+{o0} = rz * ry * rx * {i0};

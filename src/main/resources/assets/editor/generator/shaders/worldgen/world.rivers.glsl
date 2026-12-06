@@ -1,0 +1,9 @@
+vec3 q = {i0} * {p0};
+float[5] x = float[5](q.x * 0.6, q.y * 0.6, q.z * 0.6, 0.0, 0.0);
+vec3 o = vec3(nzFractal(x, 3, 1, 1, 3, 2.0, 0.5, {p5} + 1, 1.0), nzFractal(x, 3, 1, 1, 3, 2.0, 0.5, {p5} + 2, 1.0), nzFractal(x, 3, 1, 1, 3, 2.0, 0.5, {p5} + 3, 1.0)) - 0.5;
+q += {p2} * 3.0 * o;
+float[5] y = float[5](q.x, q.y, q.z, 0.0, 0.0);
+float n = nzFractal(y, 3, 1, 1, 4, 2.0, 0.5, {p5}, 1.0);
+float r = (1.0 - smoothstep(0.0, {p1}, abs(n - 0.5))) * smoothstep({p3}, {p3} + 0.03, {i1});
+{o0} = r;
+{o1} = {i1} - {p4} * r;

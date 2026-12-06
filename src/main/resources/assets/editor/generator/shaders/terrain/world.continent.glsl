@@ -1,0 +1,16 @@
+float om = ({i4} + {p7}) / {p8};
+float coast = abs(om) < 0.0000001 ? 0.0 : clamp({i0} / om, 0.0, 1.0);
+float rv = clamp({i1}, 0.0, 1.0);
+float band = (rv >= {p3} && rv < {p4}) ? 0.0 : 1.0;
+float coastStep = coast >= {p0} ? 1.0 : 0.0;
+float lake = (coast >= {p2} && {i2} > 0.5) ? 1.0 : 0.0;
+float land = coast * band * (1.0 - lake);
+float landMask = land >= {p0} ? 1.0 : 0.0;
+{o0} = coast;
+{o1} = land;
+{o2} = landMask;
+{o3} = coastStep * (1.0 - landMask);
+{o4} = lake;
+{o5} = lake * clamp({i3}, 0.0, 1.0) * clamp((coast - {p2}) / max({p6}, 0.0001), 0.0, 1.0);
+{o6} = coast >= {p1} ? 1.0 : 0.0;
+{o7} = (coast >= {p0} && coast < {p0} + {p5}) ? 1.0 : 0.0;

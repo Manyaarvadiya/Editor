@@ -1,0 +1,237 @@
+{
+  "category": "Input",
+  "nodes": [
+    {
+      "id": "noise.hash",
+      "title": "Hash",
+      "icon": "scatter",
+      "glsl": "input/noise.hash.glsl",
+      "inputs": [
+        {
+          "name": "Id",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Salt",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noise.fbm",
+      "title": "Noise",
+      "icon": "scatter",
+      "glsl": "input/noise.fbm.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Type",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 3.0,
+          "options": [
+            "fBm",
+            "Ridged",
+            "Billow",
+            "fBm Signed"
+          ],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Octaves",
+          "kind": "INT",
+          "min": 1.0,
+          "max": 12.0,
+          "options": [],
+          "init": [
+            5.0
+          ]
+        },
+        {
+          "name": "Persistence",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5
+          ]
+        },
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Lacunarity",
+          "kind": "FLOAT",
+          "min": 1.0,
+          "max": 4.0,
+          "options": [],
+          "init": [
+            2.0
+          ]
+        },
+        {
+          "name": "Blend",
+          "kind": "ENUM",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [
+            "Cubic",
+            "Quintic"
+          ],
+          "init": [
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "input.position",
+      "title": "Position",
+      "icon": "position",
+      "glsl": "input/input.position.glsl",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "noise.worley",
+      "title": "Worley",
+      "icon": "scatter",
+      "glsl": "input/noise.worley.glsl",
+      "inputs": [
+        {
+          "name": "Scale",
+          "type": "FLOAT",
+          "def": 4.0,
+          "expr": null
+        },
+        {
+          "name": "Position",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "F1",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "F2",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cell",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Cell Id",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        },
+        {
+          "name": "Offset",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": [
+        {
+          "name": "Seed",
+          "kind": "SEED",
+          "min": 0.0,
+          "max": 999999.0,
+          "options": [],
+          "init": [
+            0.0
+          ]
+        },
+        {
+          "name": "Jitter",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        },
+        {
+          "name": "Density",
+          "kind": "FLOAT",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            1.0
+          ]
+        }
+      ]
+    }
+  ]
+}

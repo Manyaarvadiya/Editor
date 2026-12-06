@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "net.cosmos.editor.mixins",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "mixins.editor.refmap.json",
+  "mixins": [
+    "MinecraftServerAccessor"
+  ],
+  "client": [
+  ],
+  "minVersion": "0.8"
+}

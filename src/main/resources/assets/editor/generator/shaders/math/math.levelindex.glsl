@@ -1,0 +1,10 @@
+int cnt = clamp({p0}, 1, 6);
+float idx = 0.0;
+if (cnt >= 1 && {i0} >= {i1}) idx += 1.0;
+if (cnt >= 2 && {i0} >= {i2}) idx += 1.0;
+if (cnt >= 3 && {i0} >= {i3}) idx += 1.0;
+if (cnt >= 4 && {i0} >= {i4}) idx += 1.0;
+if (cnt >= 5 && {i0} >= {i5}) idx += 1.0;
+if (cnt >= 6 && {i0} >= {i6}) idx += 1.0;
+{o0} = idx;
+{o1} = idx / float(cnt);

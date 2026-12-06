@@ -1,0 +1,177 @@
+{
+  "category": "Output",
+  "nodes": [
+    {
+      "id": "output.albedo",
+      "title": "Albedo Output",
+      "icon": "texture",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": [
+        {
+          "name": "Fallback",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output.albedo.sphere",
+      "title": "Albedo Sphere Output",
+      "icon": "texture",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": [
+        {
+          "name": "Fallback",
+          "kind": "COLOR",
+          "min": 0.0,
+          "max": 1.0,
+          "options": [],
+          "init": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "output.emissive",
+      "title": "Emissive Output",
+      "icon": "light",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.flow",
+      "title": "Flow Output",
+      "icon": "sky",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Flow",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.flow.sphere",
+      "title": "Flow Sphere Output",
+      "icon": "sky",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Flow",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.height",
+      "title": "Height Output",
+      "icon": "height",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.night",
+      "title": "Night Output",
+      "icon": "sky",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Color",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.normal",
+      "title": "Normal Output",
+      "icon": "normal",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Normal",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    },
+    {
+      "id": "output.specular",
+      "title": "Specular Output",
+      "icon": "light",
+      "glsl": "",
+      "inputs": [
+        {
+          "name": "Value",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [],
+      "params": []
+    }
+  ]
+}

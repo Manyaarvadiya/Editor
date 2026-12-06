@@ -1,0 +1,11 @@
+vec3 d = {i0};
+float dl = max(length(d), 0.000001);
+float la = asin(clamp(d.y / dl, -1.0, 1.0)) / 1.5707963;
+float al = abs(la);
+float pole = smoothstep({p0}, max({p1}, {p0} + 0.0001), al);
+{o0} = pole;
+{o1} = 1.0 - smoothstep({p2}, {p2} + max({p3}, 0.0001), al);
+{o2} = la > 0.0 ? pole : 0.0;
+{o3} = la < 0.0 ? pole : 0.0;
+{o4} = la * 0.5 + 0.5;
+{o5} = atan(d.z, d.x) / 6.2831853 + 0.5;

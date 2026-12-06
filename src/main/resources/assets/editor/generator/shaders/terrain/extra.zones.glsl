@@ -1,0 +1,13 @@
+float h = {i0};
+float s = {p5};
+float land = smoothstep({p0} - s, {p0} + s, h);
+{o7} = land;
+{o1} = (1.0 - land) * smoothstep({p0} - {p1} * 3.0 - s, {p0} - {p1} * 3.0 + s, h);
+{o0} = (1.0 - land) * (1.0 - {o1});
+{o2} = land * (1.0 - smoothstep({p0} + {p1} - s, {p0} + {p1} + s, h));
+float hi = smoothstep({p2} - s, {p2} + s, h);
+float mo = smoothstep({p3} - s, {p3} + s, h);
+{o3} = land * (1.0 - {o2}) * (1.0 - hi);
+{o4} = hi * (1.0 - mo);
+{o5} = mo * (1.0 - smoothstep({p4} - s, {p4} + s, h));
+{o6} = smoothstep({p4} - s, {p4} + s, h);

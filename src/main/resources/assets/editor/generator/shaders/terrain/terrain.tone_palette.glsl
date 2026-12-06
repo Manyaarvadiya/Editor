@@ -1,0 +1,15 @@
+float g = smoothstep({p4}, {p5}, {i0});
+float mw = smoothstep(0.12, 0.60, {i1});
+float hl = mix({p0}, {p1}, g);
+float mr = mix({p2}, {p3}, g);
+float grey = mix(hl, mr, mw);
+float c = smoothstep(0.35, 0.65, {i2});
+vec3 mareTint = mix(vec3(1.5, 0.5, -1.5), vec3(-1.5, 0.0, 2.5), c);
+vec3 col = vec3(grey) + mix(vec3(0.0, 0.0, 1.0), mareTint, mw) * {p6};
+float mat = ({i3} - 0.5) * 10.0;
+float kreep = smoothstep(0.55, 0.85, {i4}) * 7.0 * (1.0 - 0.5 * mw);
+col += vec3(mat - kreep);
+col = clamp(col, vec3({p7}), vec3({p8}));
+float stepSize = max(({p8} - {p7}) / float(max({p9}, 2)), 0.0001);
+col += vec3(floor((col.g - {p7}) / stepSize + 0.5) * stepSize + {p7} - col.g);
+{o0} = vec4(col / 255.0, 1.0);

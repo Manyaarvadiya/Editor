@@ -1,0 +1,97 @@
+{
+  "category": "Dots",
+  "nodes": [
+    {
+      "id": "dot.color",
+      "title": "Dot (Color)",
+      "icon": "position",
+      "glsl": "dots/dot.color.glsl",
+      "inputs": [
+        {
+          "name": "In",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Out",
+          "type": "COLOR",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "dot.float",
+      "title": "Dot (Number)",
+      "icon": "position",
+      "glsl": "dots/dot.color.glsl",
+      "inputs": [
+        {
+          "name": "In",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Out",
+          "type": "FLOAT",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "dot.vec2",
+      "title": "Dot (Vector 2)",
+      "icon": "position",
+      "glsl": "dots/dot.color.glsl",
+      "inputs": [
+        {
+          "name": "In",
+          "type": "VEC2",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Out",
+          "type": "VEC2",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    },
+    {
+      "id": "dot.vec3",
+      "title": "Dot (Vector)",
+      "icon": "position",
+      "glsl": "dots/dot.color.glsl",
+      "inputs": [
+        {
+          "name": "In",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Out",
+          "type": "VEC3",
+          "def": 0.0,
+          "expr": null
+        }
+      ],
+      "params": []
+    }
+  ]
+}

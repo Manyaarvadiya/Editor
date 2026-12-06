@@ -1,0 +1,10 @@
+uniform vec2 uSize;
+uniform vec2 uTile;
+uniform float uScale;
+uniform int uTapA;
+uniform int uTapB;
+uniform int uTapC;
+uniform vec4 uApron;
+uniform int uMode;
+uniform int uSkip;
+uniform int uPix;

@@ -1,0 +1,94 @@
+plugins {
+    id 'eclipse'
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+    id 'org.spongepowered.mixin' version '0.7.+'
+}
+
+version = '0.7.1'
+group = 'net.cosmos.editor'
+archivesBaseName = 'CH-Editor'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+sourceSets.main.resources.srcDirs += 'src/generated/resources'
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+
+    copyIdeResources = true
+
+    runs {
+        client {
+
+        }
+
+        server {
+
+        }
+
+        data {
+            workingDirectory project.file('run')
+            args '--mod', 'editor', '--all',
+                    '--output', file('src/generated/resources/'),
+                    '--existing', file('src/main/resources/')
+            mods { editor { source sourceSets.main } }
+        }
+
+        configureEach {
+            workingDirectory project.file('run')
+
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+
+            mods {
+                editor {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+}
+
+repositories {
+    flatDir {
+        dirs 'libs'
+    }
+    mavenCentral()
+
+    maven {
+        url "https://cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+}
+
+mixin {
+    add sourceSets.main, 'mixins.editor.refmap.json'
+    config 'mixins.editor.json'
+
+    debug.verbose = true
+    debug.export = true
+    dumpTargetOnFailure = true
+}
+
+jar {
+    dependsOn compileJava
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+
+    annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
+
+    implementation fg.deobf("net.soul.shade:SoulShade-Forge-1.0.0:1.0.0")
+    implementation fg.deobf("net.distant.cosmos:CosmicHorizons-0.1.0.3:0.1.0.3")
+    implementation fg.deobf("net.cosmos.spheromatic:CH-Spheromatic-0.7.2:0.7.2")
+
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

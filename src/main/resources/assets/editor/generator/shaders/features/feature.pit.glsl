@@ -1,0 +1,31 @@
+vec3 P0 = {i0};
+float t = {i1};
+float sc = {i2};
+for (int n = 0; n < 27; n++) {
+    vec3 q = P0 * sc;
+    ivec3 cell = ivec3(floor(q)) + ivec3(n % 3 - 1, (n / 3) % 3 - 1, n / 9 - 1);
+    int sl = {p4};
+    if (hashCell(cell, sl) >= {i5}) continue;
+    vec3 ctr = vec3(cell) + vec3(hashCell(cell, sl + 1), hashCell(cell, sl + 2), hashCell(cell, sl + 3));
+    float r = {i3} + ({i4} - {i3}) * hashCell(cell, sl + 4);
+    vec3 dv = q - ctr;
+    float ang = atan(dv.y, dv.x);
+    float h5 = hashCell(cell, sl + 5);
+    float h7 = hashCell(cell, sl + 7);
+    float rough = 0.10 * sin(hashCell(cell, sl + 6) * 40.0 + ang * 3.0) + 0.07 * sin(hashCell(cell, sl + 8) * 30.0 + ang * 5.0) + 0.05 * sin(hashCell(cell, sl + 9) * 20.0 + ang * 9.0);
+    float kpx = 256.0 / sc;
+    float rp = r * kpx;
+    float dp = length(dv) * (1.0 + rough) * kpx;
+    if (dp >= rp * 1.5 + 12.0) continue;
+    float ringvar = 0.55 + 0.45 * sin(ang * 4.0 + hashCell(cell, sl + 10) * 6.28);
+    float tn = t;
+    float e1 = dp / (0.75 * rp);
+float e2 = dp / (0.6 * rp);
+float e3 = (dp - rp) / 1.3;
+float pit = tn - ({i6} + {i7} * h5) * exp(-e1 * e1);
+float hill = tn + {i8} * exp(-e2 * e2) - {i9} * exp(-e3 * e3);
+tn = h7 < {i10} ? pit : hill;
+
+    t = tn;
+}
+{o0} = t;

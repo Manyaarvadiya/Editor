@@ -1,0 +1,10 @@
+vec3 a = clamp({i0}.rgb, 0.0, 1.0);
+vec3 b = clamp({i1}.rgb, 0.0, 1.0);
+vec3 r;
+if ({p0} == 0) r = mix(2.0 * a * b, 1.0 - 2.0 * (1.0 - a) * (1.0 - b), step(0.5, a));
+else if ({p0} == 1) r = (1.0 - 2.0 * b) * a * a + 2.0 * b * a;
+else if ({p0} == 2) r = min(a / max(1.0 - b, 0.0001), vec3(1.0));
+else if ({p0} == 3) r = 1.0 - min((1.0 - a) / max(b, 0.0001), vec3(1.0));
+else if ({p0} == 4) r = abs(a - b);
+else r = mix(2.0 * a * b, 1.0 - 2.0 * (1.0 - a) * (1.0 - b), step(0.5, b));
+{o0} = vec4(mix(a, r, clamp({i2}, 0.0, 1.0)), {i0}.a);
